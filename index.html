@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-xXriE9ahPDltXJ90Xd1wfsYiSR+AhyQVwzh4sH6xjPk='; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Vetan Payroll</title>
+<meta name="theme-color" content="#101e31">
+<meta name="description" content="Vetan Payroll for India. Install and run offline, with local data on your device.">
+<meta name="application-name" content="Vetan Payroll">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vetan">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>*{box-sizing:border-box}
+:root{--ink:#14233b;--text:#36455e;--muted:#66768d;--line:#e1e7ee;--soft:#f5f7fa;--teal:#087f70;--nav:#101e31;--mint:#e4f7f2;--red:#b83637;--side:230px;--pad:clamp(22px,2.5vw,44px)}
+body{margin:0;color:var(--ink);font:14px/1.48 "Segoe UI",Arial,sans-serif;background:var(--soft);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;background:none;padding:0;font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #6acac1;outline-offset:2px}
+svg{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.3;font-weight:650;letter-spacing:-.9px}h2{font-size:17px;letter-spacing:-.35px;font-weight:650}h3{font-size:14px;font-weight:650}
+p{line-height:1.6;color:var(--muted)}a,.link{color:var(--teal);font-weight:600;text-decoration:none}a:hover,.link:hover{text-decoration:underline}.muted,small{color:var(--muted)}small{font-size:12px;display:block;font-weight:400;margin-top:2px}
+.row,.between,.actions,.top,.headline,.bar,.who,.navlink,.klabel,.legend{display:flex;align-items:center;gap:10px}.between,.headline,.bar,.top{justify-content:space-between}.wrap,.actions,.headline,.bar{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:18px;min-width:0}.tiny{font-size:12px}.semi{font-weight:600}.green{color:var(--teal)}.red{color:var(--red)}.right{text-align:right}.mobile{display:none}
+.btn,.month,.input{border-radius:8px;background:white;border:1px solid #d8e0e8;box-shadow:0 1px 2px #12233b06}
+.btn{padding:0 14px;height:38px;color:#31425b}.btn:hover:not(:disabled),.ico:hover:not(:disabled){background:#eef3f7;color:var(--ink)}.btn.primary{background:var(--teal);border-color:var(--teal);color:white;box-shadow:0 2px 3px #14594a12}.btn.primary:hover:not(:disabled){background:#08695e;color:white}.btn.danger{color:var(--red);border-color:#f3cccc}
+.ico{height:32px;width:32px;border-radius:7px;color:var(--muted)}.btn.small{height:32px;padding:0 11px;font-size:12px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:30px;font-size:11.5px;line-height:1.3;font-weight:600;background:#edf1f6;color:#475972;white-space:nowrap}.pill.warn,.warn{background:#fff2d9;color:#965708}.pill.good,.good{background:var(--mint);color:#087562}.pill.bad{background:#ffeded;color:#b33639}.dot{display:inline-block;background:currentColor;width:7px;height:7px;border-radius:50%;flex-shrink:0}
+aside{position:fixed;inset:0 auto 0 0;z-index:5;color:white;width:var(--side);background:var(--nav);padding:0 14px 18px;display:flex;flex-direction:column;overflow-y:auto}
+.brand{height:85px;flex:none;display:flex;align-items:center;gap:10px;padding-left:11px;font-weight:700;font-size:26px;letter-spacing:-1px}.brand span{color:#aabbd1;font-size:12px;font-weight:500;letter-spacing:.1px;border-left:1px solid #3b475c;padding-left:10px;margin-top:5px}
+.group{font-size:10px;font-weight:650;letter-spacing:1.45px;color:#8296b1;padding:24px 14px 9px}.group.first{padding-top:10px}.navlink{width:100%;height:42px;justify-content:flex-start;border-radius:8px;color:#c3cfe0;gap:13px;padding:0 14px;font-weight:500;margin:2px 0;font-size:13.5px}.navlink svg{color:#9eb1c9}.navlink:hover{background:#1c3049;color:white}.navlink.active{color:#f2fffe;background:#155049;font-weight:600}.navlink.active svg{color:#5ce4c4}.navbottom{padding-top:24px;margin-top:auto}.navbottom>div{border-top:1px solid #29394e;padding-top:12px}
+main{margin-left:var(--side)}.top{padding:0 var(--pad);height:68px;background:white;border-bottom:1px solid var(--line);gap:12px}.org{font-size:14px;min-width:0}.orgname{max-width:29vw;text-overflow:ellipsis;overflow:hidden}.emblem,.tile{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#edf1f6;width:34px;height:34px;color:#41536a;flex:none}
+.top .status,.top .help{font-size:12px;color:#5c6c82;display:flex;align-items:center;gap:7px}.top .help{border-left:1px solid var(--line);padding-left:20px;margin-left:10px;font-size:13px}
+.content{padding:26px var(--pad) 40px;max-width:1600px;margin:auto}.headline{margin:0 0 22px;gap:16px}.headline>.row{gap:12px;flex-wrap:wrap}
+.month{height:38px;display:flex;align-items:center;padding:0 3px}.month>button:nth-child(2){min-width:142px}.month .ico{width:27px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;min-width:0;box-shadow:0 2px 4px #16263903;overflow:hidden}.pad{padding:20px 22px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{padding:18px 20px;position:relative}.klabel{font-size:13px;font-weight:500;color:#52627a;gap:10px}.kval{font-size:clamp(22px,2vw,32px);line-height:1.25;margin-top:12px;letter-spacing:-.7px;font-weight:650;overflow-wrap:anywhere}.stat small{margin-top:5px}.tile.t0,.ava.t0{background:#e6f0ff;color:#3f6fd2}.tile.t1,.ava.t1{background:#eeeaff;color:#7450c0}.tile.t2,.ava.t2{background:#fff0e2;color:#bb5f13}.tile.t3,.ava.t3{background:#dcf7ee;color:#007f65}.ava.t4{background:#fbe8ed;color:#ae4262}
+.charts{display:grid;grid-template-columns:1.38fr 1fr;gap:18px}.charthead{display:flex;align-items:center;justify-content:space-between;gap:8px}.legend{font-size:12px;color:#5b6980;gap:14px}.legend span,.deptname{display:flex;align-items:center;gap:7px}.swatch{display:inline-block;flex:none;width:9px;height:9px;border-radius:3px}.plot{position:relative;margin:28px 0 26px 47px;height:163px}.gridline{position:absolute;width:100%;border-bottom:1px dashed #e2e8ef}.gridline span{position:absolute;right:calc(100% + 11px);transform:translateY(-50%);font-size:11px;color:#728298}.bars{position:absolute;inset:0;display:flex;gap:4px}.col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:0;position:relative;border-radius:5px}.col:hover{background:#f3f6fa}.col>span{width:49%;max-width:46px}.col .ded{background:#c8bdf6;border-radius:5px 5px 0 0}.col .take{background:#1bad99}.col:last-child .take{background:#078573}.col label{position:absolute;top:calc(100% + 9px);font-size:11.5px;font-weight:500;color:#6a7c92;cursor:pointer}.col:last-child label{font-weight:700;color:var(--ink)}
+.col .tip{visibility:hidden;position:absolute;z-index:2;bottom:40%;background:#17273d;color:white;font-weight:400;text-align:left;line-height:1.7;padding:9px 12px;border-radius:7px;font-size:12px;pointer-events:none}.col:first-child .tip{left:-30px}.col:last-child .tip{right:-12px}.col:hover .tip,.col:focus-visible .tip{visibility:visible}
+.donutarea{display:flex;gap:6%;align-items:center;margin-top:12px;min-height:203px}.donut{position:relative;flex:none;width:43%;max-width:195px}.donut>svg{width:100%}.donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:650}.center small{margin:0}.deptlist{flex:1;min-width:0;display:grid;gap:16px}.deptname,.deptlist b{font-size:12px}.deptname{color:#485871;min-width:0}.deptname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.deptlist b{font-weight:600}
+.bar{padding:18px 21px;gap:12px}.scroll{overflow:auto}.scroll:focus-visible{outline:2px solid #70cdb9;outline-offset:-2px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}th,td{padding:12px 17px;border-top:1px solid #ebeff4}th{font-size:11.7px;letter-spacing:.08px;color:#607086;background:#f8fafc;font-weight:600;padding-top:11px;padding-bottom:11px}td{color:var(--text)}td:first-child,th:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}tr:hover td{background:#fafcfd}tfoot td{font-weight:650;background:#f6f9fb}tbody td small{font-size:11.6px;margin:0}.who{gap:11px;line-height:1.45}.who b{color:var(--ink);font-weight:600}.ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:650;flex:none}.find{position:relative}.find svg{color:#8795a7;position:absolute;left:11px;top:11px}.find input{padding-left:34px;width:215px}.find+.input{width:auto;max-width:175px}
+.input{width:100%;height:38px;min-width:0;padding:7px 10px;font-size:13px;outline:none}.input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087f7013}.input:disabled,.input:read-only:not(select){background:#f5f7fa;color:#59677a}textarea.input{height:66px;resize:vertical}input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;flex:none;margin:2px 0}.checkbox{display:flex;align-items:start;gap:8px;font-size:13px;color:var(--text)}
+dialog{border:none;padding:0;width:min(94vw,680px);max-height:92vh;max-height:92dvh;border-radius:16px;box-shadow:0 25px 70px #12263c42;color:var(--ink)}dialog[open],dialog form{display:flex;flex-direction:column;overflow:hidden}dialog::backdrop{background:#0f213d69;backdrop-filter:blur(2px)}
+dialog.narrow{width:min(94vw,485px)}dialog.wide{width:min(95vw,845px)}.dlghead,.dlgfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 23px;border-bottom:1px solid var(--line)}.dlghead h2{font-size:19px}.dlgfoot{border-bottom:none;border-top:1px solid var(--line);padding:15px 23px;flex-wrap:wrap}.dlgbody{overflow:auto;padding:20px 24px 24px;min-height:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:grid;gap:5px;align-content:start;font-size:12.5px;color:#4e5e75;font-weight:500;min-width:0}.field .input{font-weight:400;color:var(--ink)}.full{grid-column:1/-1}.section{margin:20px 0 12px;border-top:1px solid var(--line);padding-top:16px}.section:first-child{margin-top:0;border:0;padding-top:0}.section h3{margin-bottom:4px}.section p,.hint{font-size:12.5px}
+.note,.preview,.error{background:#eff5fc;border-radius:9px;padding:13px 16px;color:#3d5676;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.note.warn{background:#fff6e6;color:#83561c}.preview{background:#eaf8f5;color:#216057;margin-top:16px}.preview b{font-weight:650}.error{background:#fff0ef;color:var(--red);padding:10px 20px}.error:empty{display:none}
+#notify{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;box-shadow:0 5px 20px #182b4630;z-index:10;padding:12px 20px;max-width:90vw}#notify:empty,#paper,[hidden]{display:none!important}
+.empty{text-align:center;padding:48px 22px}.empty .tile{width:48px;height:48px;margin-bottom:14px}.empty p{margin:7px auto 18px;max-width:390px}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:18px 22px}.summary b{display:block;font-size:19px;letter-spacing:-.4px;margin-top:4px;font-weight:650}.summary small{margin:0}.orgitem{width:100%;padding:12px;justify-content:flex-start;border:1px solid var(--line);border-radius:8px;white-space:normal;overflow-wrap:anywhere;text-align:left}.orgitem:hover{background:#f1f6fa}.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{padding:9px 2px 12px;border-bottom:2px solid transparent;color:var(--muted)}.tabs .chosen{border-color:var(--teal);color:var(--teal)}.helptext{font-size:13px;color:var(--text)}.helptext p{margin:5px 0 14px}.helptext li{margin-bottom:7px}details{font-size:13px;color:var(--text)}summary{font-weight:600;cursor:pointer}details p{margin-top:8px}.file{height:auto;padding:12px}.sheet{color:#14233b;font-size:13px}.sheet .brandrow{padding-bottom:18px;border-bottom:2px solid var(--teal);overflow-wrap:anywhere}.sheet h2{font-size:20px}.sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 0}.sheetgrid div{overflow-wrap:anywhere}.sheet table{table-layout:fixed;white-space:normal;font-size:12px}.sheet table td,.sheet table th{padding:9px 10px;overflow-wrap:anywhere}.sheet .total{padding:16px;background:#e7f6f2;margin:18px 0 10px}.sheet .total b{font-size:21px}.printfooter{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:#607085}
+@media(min-width:1500px){.plot{height:195px}.donutarea{min-height:235px}.stat{padding:22px 24px}.pad{padding:23px 26px}}
+@media(max-width:1220px){:root{--side:210px;--pad:22px}aside{padding-inline:10px}.stats{gap:12px}.stat{padding:16px}.charts,.stack{gap:15px}.pad{padding:18px}.charts{grid-template-columns:1.25fr 1fr}.donutarea{gap:4%}.donut{width:40%}.charthead h2{font-size:16px}.legend{gap:8px;font-size:11px}td,th{padding-inline:12px}}
+@media(max-width:1040px){:root{--side:0px}.mobile{display:inline-flex}aside{display:none;width:230px}.menuopen aside{display:flex}.menuopen .veil{background:#101e315e;position:fixed;inset:0;z-index:4}.orgname{max-width:25vw}}
+@media(max-width:820px){.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.top .status,.top .help span,.hideSm{display:none}.top .help{border:0;margin:0;padding:3px}.donutarea{min-height:150px;gap:8%}.donut{max-width:162px}.headline .actions{gap:7px}.headline{gap:12px}h1{font-size:24px}.orgname{max-width:36vw}.sheetgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:590px){:root{--pad:14px}.content{padding-top:18px}.headline{margin-bottom:15px}.top{height:58px;gap:6px}.top .row{gap:7px}.org .emblem{display:none}.top .link{font-size:11px}.month>button:nth-child(2){min-width:114px;font-size:12px;gap:4px}.month>button:nth-child(2) svg{display:none}.month .ico{width:21px}.headline .actions{width:100%;justify-content:space-between}.btn{padding:0 10px;font-size:12px;gap:5px}.stat{padding:13px}.klabel{gap:6px;font-size:12px}.tile{width:27px;height:27px}.tile svg{width:16px}.kval{font-size:21px}.stat small{font-size:11px}.stack,.stats,.charts{gap:11px}.pad,.bar{padding:15px}.bar>.actions:first-child{width:100%}.find,.find input{width:100%}.charthead{flex-wrap:wrap}.charthead h2{font-size:15px}.plot{height:145px;margin-left:38px}.fields.three,.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dlghead,.dlgfoot,.dlgbody{padding:14px}.dlgfoot .actions{gap:6px}.summary{padding:14px;grid-template-columns:1fr 1fr}.summary b{font-size:17px}.donut{width:38%}.deptlist{gap:10px}.deptlist .between{gap:4px}.orgname{max-width:29vw}.sheet table td,.sheet table th{padding:6px 3px;font-size:11px}.sheet .brandrow{flex-wrap:wrap}.bar .actions{gap:8px}th,td{padding:10px 12px}.sheet .total{flex-wrap:wrap}.deptname,.deptlist b{font-size:11.5px}}
+@page{size:A4 portrait;margin:14mm}
+@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}#shell,#notify,dialog{display:none!important}#paper{display:block!important}.sheet{break-after:page}.sheet:last-child{break-after:auto}.sheetgrid{grid-template-columns:repeat(3,1fr)}.sheet table{break-inside:avoid}.sheet .total{break-inside:avoid}}
+dialog.bulk{width:min(97vw,1380px)}
+.bulk .scroll{max-height:60vh;border:1px solid var(--line);border-radius:9px}
+#bulk td,#bulk th{padding:9px 6px;text-align:right}
+#bulk td:first-child,#bulk th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1;padding:9px 15px}
+#bulk th,#bulk th:first-child{position:sticky;top:0;z-index:2;background:#f1f5f9;border:none}
+#bulk th:first-child{z-index:3}
+#bulk td:last-child,#bulk th:last-child{padding-right:16px}
+#bulk input{min-width:83px;text-align:right;height:34px;padding:6px}
+#bulk input::-webkit-inner-spin-button{appearance:none}
+#bulk input:invalid{border-color:#c13636}
+@media(max-width:590px){#bulk td:first-child,#bulk th:first-child{position:static}#bulk th:first-child{position:sticky;left:auto}.sheet .brandrow>div{max-width:100%}}
+@media screen and (min-width:720px){.sheetgrid{gap:8px;padding:12px 0}.sheet table td,.sheet table th{padding:6px 10px}.sheet .total{padding:12px;margin:10px 0}.sheet .printfooter{margin-top:12px}}
+
+.install-app.btn{color:#06675d;background:#e4f7f2;border-color:#c6e9e1;padding:0 12px;gap:6px}
+.install-app.btn:hover{background:#cbf2e8}.top .status{margin-right:4px}
+.top .help{margin-left:4px;padding-left:15px}
+.navbottom .pwa-status{height:34px;font-size:12px;margin-top:7px;gap:10px;color:#b2c4d9}
+.pwa-status .dot{background:#bdbdd1;margin-left:5px}
+.pwa-status[data-state=ok] .dot{background:#49dcb4;box-shadow:0 0 0 4px #41ddae16}
+.pwa-status[data-state=failed] .dot{background:#ffb454}
+@media(max-width:1200px){.top .status{display:none}.orgname{max-width:21vw}}
+@media(max-width:820px){.orgname{max-width:26vw}.install-app.btn{padding:0 8px}.top .help{padding-left:3px}}
+@media(max-width:585px){.install-app span,.top .help{display:none}.install-app.btn{padding:0;width:30px;height:30px}.top .row{gap:5px}.top .orgname{max-width:26vw}.top .org{gap:3px}.top .pill{padding:4px 6px}}
+@media(max-width:365px){.top .orgname{max-width:19vw}}
+@media(max-height:760px){.navbottom{padding-top:8px}.navlink{height:37px}.group{padding-top:15px}.brand{height:68px}}
+</style>
+</head>
+<body>
+<div id="shell"></div>
+<dialog id="dialog"></dialog>
+<div id="notify" role="status"></div>
+<div id="paper"></div>
+<noscript>Open this file in Chrome or Edge with JavaScript enabled.</noscript>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script>
+'use strict';
+const icons={"LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Table2":"<path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","DatabaseBackup":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 12a9 3 0 0 0 5 2.69\"/><path d=\"M21 9.3V5\"/><path d=\"M3 5v14a9 3 0 0 0 6.47 2.88\"/><path d=\"M12 12v4h4\"/><path d=\"M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","ChevronsUpDown":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","HardDrive":"<path d=\"M10 16h.01\"/><path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/><path d=\"M21.946 12.013H2.054\"/><path d=\"M6 16h.01\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","IndianRupee":"<path d=\"M6 3h12\"/><path d=\"M6 8h12\"/><path d=\"m6 13 8.5 8\"/><path d=\"M6 13h3\"/><path d=\"M9 13c6.667 0 6.667-10 0-10\"/>","CircleMinus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>","Banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","LockKeyholeOpen":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 9.33-2.5\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","UserRoundPlus":"<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M19 16v6\"/><path d=\"M22 19h-6\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","Coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","ExternalLink":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","RefreshCcw":"<path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/><path d=\"M16 16h5v5\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","Cog":"<path d=\"M11 10.27 7 3.34\"/><path d=\"m11 13.73-4 6.93\"/><path d=\"M12 22v-2\"/><path d=\"M12 2v2\"/><path d=\"M14 12h8\"/><path d=\"m17 20.66-1-1.73\"/><path d=\"m17 3.34-1 1.73\"/><path d=\"M2 12h2\"/><path d=\"m20.66 17-1.73-1\"/><path d=\"m20.66 7-1.73 1\"/><path d=\"m3.34 17 1.73-1\"/><path d=\"m3.34 7 1.73 1\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","FileBadge":"<path d=\"M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88\"/><circle cx=\"6\" cy=\"14\" r=\"3\"/>","ChartPie":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>"};
+const now=new Date(),pad=x=>String(x).padStart(2,'0'),iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),today=iso(now),current=today.slice(0,7);
+const date=s=>new Date(s+'T12:00:00'), monthAt=(m,n)=>{let d=date(m+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)},last=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate(),end=m=>m+'-'+last(m),monthLabel=(m,short=false)=>date(m+'-01').toLocaleString('en-GB',short?{month:'short'}:{month:'long',year:'numeric'}),nice=s=>s?date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const key=()=>crypto.randomUUID(),num=x=>Number(x)||0,round=x=>Math.round(x+1e-8),up=x=>Math.max(0,Math.ceil(x-1e-8)),set=x=>x!=null&&x!=='',sum=(a,k)=>a.reduce((s,i)=>s+num(i[k]),0),copy=o=>JSON.parse(JSON.stringify(o));
+const fmt=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}),money=v=>(v<0?'−':'')+'₹'+fmt.format(Math.abs(v)),amount=x=>x?money(x):'—';
+const defaults={name:'',address:'',pfCode:'',esiCode:'',pfRate:12,epsRate:8.33,pfCap:25000,esiLimit:21000,esiEE:0.75,esiER:3.25,esiEx:176,encBase:'wage',div:26,bonusLimit:21000,bonusCap:7000,minWage:0,gratCap:2000000};
+function company(c,demo=false){return {key:key(),demo,c:{...defaults,...c},people:[],times:{},locked:{}}}
+const person={code:'',name:'',role:'',dept:'',join:'',exit:'',basic:0,da:0,hra:0,other:0,wage:0,pf:'cap',eps:'yes',esi:'auto',uan:'',ip:'',pt:0,tds:0,el:0,cl:0,sl:0,bank:'',account:'',ifsc:''};
+const entry={earn:0,casual:0,sick:0,used:0,cu:0,su:0,lop:0,enc:0,encRate:'',ot:0,extra:0,advance:0,ded:0,pt:'',tds:'',pfW:'',epsW:'',edliW:'',esiW:'',ncp:'',refund:0,reason:'',comment:'',grossW:''};
+const wage=p=>num(p.wage)||num(p.basic)+num(p.da),gross=p=>num(p.basic)+num(p.da)+num(p.hra)+num(p.other);
+const active=(p,m)=>p.join<=end(m)&&(!p.exit||p.exit>=m+'-01');
+function span(p,m){
+ if(!active(p,m))return 0;
+ return (p.exit?.startsWith(m)?+p.exit.slice(-2):last(m))-(p.join.startsWith(m)?+p.join.slice(-2):1)+1
+}
+const at=(o,id,m)=>({...entry,...o.times[m]?.[id]});
+function opening(o,p,m){
+ let el=p.el,cl=p.cl,sl=p.sl;
+ for(const [k,t] of Object.entries(o.times)){
+  if(k>=m||!t[p.id])continue;
+  const a=t[p.id];el+=a.earn-a.used-a.enc;cl+=a.casual-a.cu;sl+=a.sick-a.su;
+ }
+ return {el,cl,sl}
+}
+function balances(b,a){return {el:b.el+a.earn-a.used-a.enc,cl:b.cl+a.casual-a.cu,sl:b.sl+a.sick-a.su}}
+function maxPF(c,m,p,a){
+ if(m<'2026-09')return 15000;
+ if(m>'2026-09')return c.pfCap;
+ const pre=Math.max(0,Math.min(16,p.exit?.startsWith(m)?+p.exit.slice(-2):30)-(p.join.startsWith(m)?+p.join.slice(-2):1)+1);
+ const ratio=pre/(span(p,m)||1);
+ return round((Math.min(15000,wage(p))*ratio+Math.min(c.pfCap,wage(p))*(1-ratio))*Math.max(0,span(p,m)-a.lop)/30)
+}
+function calc(o,p,m,a=at(o,p.id,m)){
+ const c=o.c,days=last(m),eligible=span(p,m),paid=eligible-a.lop,f=paid/days,base=wage(p),earned=round(base*f);
+ const b=opening(o,p,m),close=balances(b,a),leave=a.used+a.cu+a.su;
+ const fixed=round(gross(p)*f),basic=round(p.basic*f),da=round((p.basic+p.da)*f)-basic,hra=round((p.basic+p.da+p.hra)*f)-basic-da,other=fixed-basic-da-hra;
+ const rate=set(a.encRate)?a.encRate:(c.encBase==='gross'?gross(p):c.encBase==='basic'?p.basic+p.da:base)/c.div;
+ const encash=round(a.enc*rate),bonus=a.bonus?.pay||0,grat=a.grat?.pay||0;
+ const pay=fixed+encash+bonus+grat+a.extra+a.ot;
+ const cap=maxPF(c,m,p,a),pfOn=p.pf!=='off',esiOn=p.esi==='yes'||(p.esi==='auto'&&base<=c.esiLimit);
+ const pfW=pfOn?(set(a.pfW)?a.pfW:p.pf==='full'?earned:Math.min(cap,earned)):0;
+ const epsW=pfOn&&p.eps==='yes'?(set(a.epsW)?a.epsW:Math.min(cap,pfW)):0;
+ const edliW=pfOn?(set(a.edliW)?a.edliW:Math.min(cap,pfW)):0;
+ const pf=round(pfW*c.pfRate/100),eps=round(epsW*c.epsRate/100),erPF=pf-eps;
+ const esiW=esiOn?(set(a.esiW)?a.esiW:earned):0,esi=base/26<=c.esiEx?0:up(esiW*c.esiEE/100),erESI=up(esiW*c.esiER/100);
+ const pt=set(a.pt)?a.pt:paid?p.pt:0,tds=set(a.tds)?a.tds:paid?p.tds:0;
+ const deduction=pf+esi+pt+tds+a.advance+a.ded,net=pay-deduction;
+ const ncp=set(a.ncp)?a.ncp:Math.round(a.lop),grossW=set(a.grossW)?a.grossW:fixed+a.ot+a.extra;
+ return {id:p.id,p,a,b,close,days,eligible,paid,leave,base,earned,basic,da,hra,other,fixed,rate,encash,bonus,grat,pay,pfOn,esiOn,pfW,epsW,edliW,pf,eps,erPF,esiW,esi,erESI,pt,tds,deduction,net,ncp,grossW}
+}
+const rowsFor=(o,m)=>o.locked[m]?.rows??o.people.filter(p=>active(p,m)).map(p=>calc(o,p,m));
+function issues(r){
+ const {a,p}=r;
+ if(r.paid<r.leave||r.paid<0)return 'Leave and unpaid days exceed days in service.';
+ if(Object.values(r.close).some(n=>n<0))return 'Insufficient leave balance. Check opening days, credits and usage.';
+ if(r.net<0)return 'Deductions exceed earnings. Review deductions and tax.';
+ if(r.ncp>r.days)return 'NCP days exceed calendar days.';
+ if(r.pfW>r.grossW||r.epsW>r.pfW||r.edliW>r.pfW||r.erPF<0)return 'Check PF, EPS, EDLI and gross wages in the return inputs.';
+ if(r.esiW>r.pay)return 'ESI wages exceed earnings.';
+ return ''
+}
+function timeline(o,p){
+ let months=Object.keys(o.times).filter(m=>o.times[m][p.id]).sort(),b={el:p.el,cl:p.cl,sl:p.sl};
+ for(let m of months){
+  const a=o.times[m][p.id];b=balances(b,a);
+  if(Object.values(b).some(v=>v<0))return monthLabel(m)+' would have a negative leave balance.';
+  if(!active(p,m))return 'An entry exists outside these employment dates in '+monthLabel(m)+'.';
+  if(a.lop+a.used+a.cu+a.su>span(p,m))return 'Check leave days for '+monthLabel(m)+'.';
+  const frozen=o.locked[m]?.rows.find(r=>r.id===p.id);
+  if(frozen&&['el','cl','sl'].some(k=>b[k]!==frozen.close[k]))return 'Reopen '+monthLabel(m)+' first. This changes its closing leave.';
+ }
+ for(const [m,l] of Object.entries(o.locked)){
+  const r=l.rows.find(r=>r.id===p.id);
+  if(r&&!o.times[m]?.[p.id]&&['el','cl','sl'].some(k=>opening(o,p,m)[k]!==r.b[k]))return 'Reopen '+monthLabel(m)+' first to change its leave balance.';
+ }
+ return ''
+}
+function service(start,finish){
+ if(!finish||finish<start)return {years:0,fraction:0,credit:0};
+ const stop=date(finish);stop.setDate(stop.getDate()+1);
+ const ann=n=>{let d=date(start),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,last(iso(d).slice(0,7))));return d};
+ let years=stop.getFullYear()-date(start).getFullYear();if(ann(years*12)>stop)years--;
+ const fraction=years+(stop-ann(years*12))/(ann((years+1)*12)-ann(years*12));
+ return {years,fraction,credit:years+(stop>ann(years*12+6)?1:0)}
+}
+function seed(){
+ const o=company({name:'Meridian Works',address:'Pune, Maharashtra',minWage:12500},true);
+ const sample=[
+ ['Aarav Sharma','Engineering','Software Engineer',39000,6,2100],
+ ['Diya Patel','Operations','Coordinator',16500,3,0],
+ ['Rohan Mehta','Sales','Account Manager',29000,5,650],
+ ['Sana Khan','Finance','Accountant',24500,7,0],
+ ['Kabir Singh','Engineering','Tech Lead',51000,9,4300],
+ ['Meera Iyer','Operations','Supervisor',19500,4,0],
+ ['Neha Reddy','Sales','Sales Associate',17500,2,0],
+ ['Arjun Rao','Engineering','QA Engineer',28500,5,500],
+ ['Aditya Jain','Finance','Finance Lead',35500,8,1750],
+ ['Priya Das','Operations','Assistant',13500,1,0],
+ ['Ishaan Shah','Engineering','Developer',31500,0,950],
+ ['Riya Gupta','Sales','Sales Associate',19000,0,0]];
+ o.people=sample.map(([name,dept,role,basic,y,tds],i)=>({...person,id:key(),code:'MW-'+(101+i),name,dept,role,join:monthAt(current,y?-y*12-3:i===10?-3:-1)+'-01',basic,tds,hra:basic*.3,other:basic*.1,wage:basic,pt:200,eps:basic<=25000?'yes':'no',uan:'000000000'+(101+i),ip:'0000000'+(101+i),el:10+i%5,cl:4,sl:5}));
+ for(let j=5;j>=0;j--){
+  let m=monthAt(current,-j),t=o.times[m]={};
+  o.people.forEach((p,i)=>{
+   if(!active(p,m))return;
+   t[p.id]={...entry,earn:1,cu:i===1&&j===0?1:0,used:i===j%5?1:0,lop:i===3&&j===0?1:j===3?2:0,enc:i===5&&!j?2:0,ot:i%4===2?1200:0,extra:[4500,1500,3500,0,2200,0][j]+(i===0&&j===0?1000:0),advance:i===4&&!j?3000:0};
+  });
+  if(j>0)o.locked[m]=copy({c:o.c,rows:rowsFor(o,m)})
+ }
+ return {version:1,selected:o.key,companies:[o]}
+}
+
+const $=s=>document.querySelector(s),dlg=$('#dialog'),esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const ic=(name,size=17)=>name?`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`:'';
+const btn=(act,label,icon='',cl='btn',extra='')=>`<button type="button" class="${cl}" data-do="${act}" ${extra}>${ic(icon)}${label}</button>`;
+const tool=(act,icon,title)=>btn(act,'',icon,'ico',`aria-label="${esc(title)}" title="${esc(title)}"`);
+const primary=(act,label,icon)=>btn(act,label,icon,'btn primary'),tag=(label,kind='')=>`<span class="pill ${kind}">${label}</span>`;
+const statusTag=()=>tag('<i class="dot"></i>'+(closed?'Finalized':'Draft'),closed?'good':'warn');
+const f=(n,t,v='',type='text',extra='',cl='')=>`<label class="field ${cl}">${t}<input name="${n}" type="${type}" class="input" value="${esc(v)}" ${type==='number'?'min="0"':'maxlength="130"'} ${extra}></label>`;
+const nf=(n,t,v='',opt='',cl='')=>f(n,t,v,'number',opt,cl);
+const options=(d,v)=>Object.entries(d).map(([k,s])=>`<option value="${esc(k)}" ${k===String(v)?'selected':''}>${esc(s)}</option>`).join('');
+const select=(n,t,d,v,cl='')=>`<label class="field ${cl}">${t}<select name="${n}" class="input">${options(d,v)}</select></label>`;
+const check=(n,t,req=true)=>`<label class="checkbox"><input type="checkbox" name="${n}" ${req?'required':''}>${t}</label>`;
+const section=(t,s='')=>`<div class="section"><h3>${t}</h3>${s?'<p>'+s+'</p>':''}</div>`;
+const grid=(s,cols=2)=>`<div class="fields ${cols===3?'three':''}">${s}</div>`;
+const note=(s,w=false)=>`<div class="note ${w?'warn':''}">${s}</div>`;
+const summary=items=>`<div class="card summary">${items.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+const stack=(...s)=>`<div class="stack">${s.join('')}</div>`;
+const who=p=>`<div class="who"><span class="ava t${p.name.charCodeAt(0)%5}">${esc(p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</span><div><b>${esc(p.name)}</b><small>${esc(p.code)}</small></div></div>`;
+const table=(h,rows,foot='',id='list')=>`<div class="scroll"><table id="${id}"><thead><tr>${h.map(t=>`<th class="${t.startsWith('>')?'right':''}">${t.replace(/^>/,'')}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot?'<tfoot>'+foot+'</tfoot>':''}</table></div>`;
+const tr=(values,right=[],p)=>`<tr ${p?`data-find="${esc([p.code,p.name,p.dept,p.role].join(' ').toLowerCase())}" data-dept="${esc(p.dept)}"`:''}>${values.map((x,i)=>`<td class="${right.includes(i)?'right':''}">${x??''}</td>`).join('')}</tr>`;
+const empty=(title,msg,action='')=>`<div class="card empty"><div class="tile t3">${ic('Users',23)}</div><h2>${title}</h2><p>${msg}</p>${action}</div>`;
+const noStaff=()=>empty('No employees in this month','Add an employee or choose a month within their employment dates.',primary('go:people','Employees','Users'));
+const find=(ps,extras='')=>`<div class="bar"><div class="actions"><label class="find">${ic('Search',16)}<input id="query" class="input" placeholder="Search name or ID" aria-label="Search employees"></label><select id="filter" aria-label="Department" class="input"><option value="">All departments</option>${[...new Set(ps.map(p=>p.dept))].sort().map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><div class="actions">${extras}</div></div>`;
+function filter(){
+ const q=$('#query').value.trim().toLowerCase(),d=$('#filter').value;let i=0;
+ document.querySelectorAll('#list tbody tr[data-find]').forEach(el=>{el.hidden=!el.dataset.find.includes(q)||!!d&&d!==el.dataset.dept;if(!el.hidden)i++});
+ if($('#noMatch'))$('#noMatch').hidden=i>0
+}
+const panel=(ps,body,extras='')=>`<div class="card">${find(ps,extras)}${body}<div id="noMatch" hidden class="pad muted">No matching employees.</div></div>`;
+function values(form=dlg.querySelector('form')){
+ const out={};
+ for(let el of form.elements)if(el.name)out[el.name]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?'':num(el.value)):el.value.trim();
+ return out
+}
+function modal(title,body,save='',fn=null,{size='',left='',preview=null,cancel='Cancel'}={}){
+ dlg.className=size;
+ dlg.innerHTML=`<form><div class="dlghead"><h2 id="dlgtitle">${title}</h2>${tool('close','X','Close')}</div><div class="dlgbody">${body}</div><div class="error" role="alert"></div><div class="dlgfoot"><div>${left}</div><div class="actions">${btn('close',save?cancel:'Close')}${save?`<button type="submit" class="btn primary">${save}</button>`:''}</div></div></form>`;
+ dlg.setAttribute('aria-labelledby','dlgtitle');
+ const form=dlg.querySelector('form');
+ form.onsubmit=async e=>{e.preventDefault();if(!fn)return;
+  try{const result=await fn(values(form),form);if(typeof result==='string'&&result)fail(result)}
+  catch(err){fail(err.message)}
+ };
+ if(preview){form.oninput=()=>preview(values(form),form);form.oninput()}
+ if(!dlg.open)dlg.showModal();
+ dlg.querySelector('.dlgbody').scrollTop=0;
+}
+function fail(t){if(dlg.open)dlg.querySelector('.error').textContent=t;else toast(t)}
+let to;function toast(t){clearTimeout(to);$('#notify').textContent=t;to=setTimeout(()=>$('#notify').textContent='',3400)}
+const storeName='vetan_pwa_v1:'+new URL('./',location.href).pathname;
+let raw=null,db,unavailable=false;
+try{raw=localStorage.getItem(storeName);db=raw?JSON.parse(raw):seed()}catch{unavailable=true;db=seed()}
+let co,month=current,page='home',tab='bonus',closed,cfg,rows,ps,profile;
+function persist(){
+ if(unavailable)return false;
+ try{
+  if(localStorage.getItem(storeName)!==raw)throw Error('Data changed in another window. Reload before editing.');
+  const str=JSON.stringify(db);
+  localStorage.setItem(storeName,str);raw=str;return true
+ }catch(e){
+  if(raw)db=JSON.parse(raw);else db=seed();
+  render();throw Error(e.message.includes('another window')?e.message:'Could not save. The browser storage may be full. Export a backup first.')
+ }
+}
+function finish(message='',target=''){
+ const ok=persist();dlg.close();if(target)page=target;render();
+ if(message)toast(message+(ok?'':' • Session only. Export a backup.'))
+}
+const menu={home:['Overview','LayoutDashboard'],people:['Employees','Users'],leave:['Leave & attendance','CalendarDays'],salary:['Salary sheet','Table2'],slips:['Payslips','Files'],benefits:['Bonus & gratuity','Gift'],pf:['PF return','Landmark'],esi:['ESIC return','ShieldCheck'],settings:['Company settings','Settings2'],backup:['Backup & restore','DatabaseBackup']};
+const logo=`<svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#18b99d"/><path d="M5 10h7l7 13-4 5Z" fill="#b0f5de"/><path d="M23 8h8L19 28h-5z" fill="white"/><path d="M15 10h5l-2.5 4.5Z" fill="#075f55"/></svg>`;
+function nav(k){return btn('go:'+k,menu[k][0],menu[k][1],`navlink ${page===k?'active':''}`)}
+function title(t,act='',period=true,draft=true){
+ return `<div class="headline"><div class="row"><h1>${t}</h1>${draft?statusTag():''}</div><div class="actions">${period?`<div class="month">${tool('prev','ChevronLeft','Previous month')}${btn('month',monthLabel(month),'CalendarDays','')}${tool('next','ChevronRight','Next month')}</div>`:''}${act}</div></div>`
+}
+const byId=id=>rows.find(r=>r.id===id);
+function render(){
+ co=db.companies.find(o=>o.key===db.selected);profile=co.c;closed=co.locked[month];cfg=closed?.c||profile;rows=rowsFor(co,month);ps=rows.map(r=>r.p);
+ document.title=menu[page][0]+' | Vetan Payroll';
+ document.body.classList.remove('menuopen');
+ const pages={home:overview,people:employees,leave:leavePage,salary:salaryPage,slips:slipsPage,benefits:benefits,pf:()=>returns(true),esi:()=>returns(false),settings:settings,backup:backupPage};
+ $('#shell').innerHTML=`<aside><div class="brand">${logo}Vetan<span>Payroll</span></div><nav>
+ <div class="group first">WORKSPACE</div>${nav('home')+nav('people')+nav('leave')}
+ <div class="group">PAYROLL</div>${nav('salary')+nav('slips')+nav('benefits')}
+ <div class="group">COMPLIANCE</div>${nav('pf')+nav('esi')}</nav>
+ <div class="navbottom"><div>${nav('settings')+nav('backup')+offlineControl()}</div></div></aside>
+ <div class="veil" data-do="menu"></div><main><header class="top"><div class="row grow">
+ ${btn('menu','','Menu','ico mobile','aria-label="Menu"')}${btn('orgs',`<span class="emblem">${ic('Building2',18)}</span><span class="orgname">${esc(profile.name)}</span>${ic('ChevronsUpDown',15)}`,'','org')}
+ ${co.demo?tag('Demo','warn')+btn('newCo','Set up company','','link'):''}</div>
+ <div class="row">${btn('go:backup',ic('HardDrive',16)+(unavailable?'Session only':'Saved on device'),'','status')}${installButton()}${btn('help',ic('CircleHelp',18)+'<span>Hindi guide</span>','','help','aria-label="Hindi guide"')}</div></header>
+ <div class="content">${unavailable?note('Storage unavailable. This session is temporary. Download a backup before closing.',true)+'<br>':''}${pages[page]()}</div></main>`;
+ if($('#query')){$('#query').oninput=filter;$('#filter').onchange=filter}
+}
+function go(p){dlg.close();page=p;render();window.scrollTo(0,0)}
+function switchMonth(m){if(m<'2000-01'||m>'2099-12')return fail('Choose a month from 2000 to 2099.');month=m;go(page)}
+
+function overview(){
+ const net=sum(rows,'net'),pay=sum(rows,'pay'),ded=sum(rows,'deduction');
+ const stats=[['Employees',rows.length,`${rows.filter(r=>r.pfOn).length} PF · ${rows.filter(r=>r.esiOn).length} ESIC members`,'Users'],['Gross earnings',money(pay),monthLabel(month),'Wallet'],['Deductions',money(ded),'PF, ESIC, tax & other','CircleMinus'],['Net pay',money(net),'Total take-home pay','Banknote']];
+ const top=title('Payroll overview',rows.length?primary('go:salary',(closed?'View payroll':'Review payroll')+ic('ArrowRight',16)):primary('employee','Add employee','Plus'));
+ const head=`<div class="stats">${stats.map(([k,v,sub,icn],i)=>`<div class="stat card"><div class="klabel"><div class="tile t${i}">${ic(icn,19)}</div>${k}</div><div class="kval">${v}</div><small>${sub}</small></div>`).join('')}</div>`;
+ if(!rows.length)return top+stack(head,co.people.length?noStaff():empty('Your first payroll','Start with employee details and monthly salary. You can also import the employee list from a CSV file.',`<div class="actions" style="justify-content:center">${btn('import','Import CSV','Upload')+primary('employee','Add employee','Plus')}</div>`));
+ const list=`<div class="card"><div class="bar"><div class="row"><h2>Employee payroll</h2>${tag(rows.length)}</div>${btn('go:salary','View salary sheet '+ic('ArrowRight',15),'','link')}</div>${table(['Employee','Department','>Paid days','>Gross pay','>Deductions','>Net pay','>Payslip'],rows.slice(0,6).map(r=>tr([who(r.p),esc(r.p.dept),r.paid+' / '+r.days,money(r.pay),money(r.deduction),'<b>'+money(r.net)+'</b>',tool('slip:'+r.id,'FileText','View payslip')],[2,3,4,5,6])))}</div>`;
+ return top+stack(head,`<div class="charts">${trend()}${donut()}</div>`,list)
+}
+function trend(){
+ const a=Array.from({length:6},(_,i)=>{let m=monthAt(month,i-5),r=m===month?rows:co.locked[m]?.rows||[];return {m,pay:sum(r,'pay'),ded:sum(r,'deduction'),net:sum(r,'net'),has:r.length}});
+ const max=Math.max(...a.map(r=>r.pay),4),unit=10**Math.floor(Math.log10(max/4)),step=Math.ceil(max/4/unit*2)/2*unit,limit=step*4;
+ const unitLabel=n=>n>=100000?+(n/100000).toFixed(2)+'L':n>=1000?+(n/1000).toFixed(1)+'k':n;
+ return `<div class="card pad"><div class="charthead"><h2>Payroll trend</h2><div class="legend"><span><i class="swatch" style="background:#1bad99"></i>Net pay</span><span><i class="swatch" style="background:#c8bdf6"></i>Deductions</span></div></div>
+ <div class="plot">${[0,1,2,3,4].map(i=>`<div class="gridline" style="bottom:${i*25}%"><span>₹${unitLabel(i*step)}</span></div>`).join('')}<div class="bars">${a.map(r=>`<button class="col" data-do="period:${r.m}" aria-label="${monthLabel(r.m)} payroll"><span class="ded" style="height:${Math.max(0,r.ded/limit*100)}%"></span><span class="take" style="height:${Math.max(0,r.net/limit*100)}%"></span><label>${monthLabel(r.m,true)}</label><div class="tip"><b>${monthLabel(r.m)}</b><br>${r.has?'Net '+money(r.net)+'<br>Deductions '+money(r.ded):'No finalized payroll'}</div></button>`).join('')}</div></div></div>`
+}
+function donut(){
+ let data=[...new Set(ps.map(p=>p.dept))].map(d=>[d,sum(rows.filter(r=>r.p.dept===d),'net')]).sort((a,b)=>b[1]-a[1]);
+ if(data.length>5)data=[...data.slice(0,4),['Others',data.slice(4).reduce((s,x)=>s+x[1],0)]];
+ const colors=['#12a88e','#5185e8','#9b80e8','#f2ad55','#9aabba'],total=data.reduce((s,x)=>s+Math.max(0,x[1]),0);
+ let start=0;
+ return `<div class="card pad"><div class="charthead"><h2>Net pay by department</h2></div><div class="donutarea"><div class="donut">
+ <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-90 60 60)" fill="none" stroke-width="14">${!total?'<circle cx="60" cy="60" r="49" stroke="#e7edf4"/>':data.map(([d,n],i)=>{let v=Math.max(0,n)/total*100,offset=start;start+=v;return `<circle cx="60" cy="60" r="49" pathLength="100" stroke="${colors[i]}" stroke-dasharray="${Math.max(0,v-(data.length===1?0:0.65))} 100" stroke-dashoffset="-${offset}"><title>${esc(d)} · ${money(n)}</title></circle>`}).join('')}</g></svg>
+ <div class="center">${rows.length}<small>Employees</small></div></div><div class="deptlist">${data.map(([d,n],i)=>`<div class="between"><div class="deptname"><i class="swatch" style="background:${colors[i]}"></i><span title="${esc(d)}">${esc(d)}</span></div><b>${money(n)}</b></div>`).join('')}</div></div></div>`
+}
+
+const pfs={cap:'Covered • capped',full:'Covered • full wage',off:'Not covered'},esis={auto:'Auto by wage',yes:'Covered',off:'Not covered'};
+function employees(){
+ const list=co.people;
+ return title('Employees',btn('import','Import CSV','Upload')+primary('employee','Add employee','Plus'),false,false)+
+ (!list.length?empty('No employees yet','You can import a CSV file or enter details for your first employee.',primary('employee','Add employee','Plus')):
+ panel(list,table(['Employee','Department','Joined','>Monthly gross','PF','ESIC','Status',''],list.map(p=>tr([who(p),esc(p.dept)+'<small>'+esc(p.role)+'</small>',nice(p.join),money(gross(p)),p.pf==='off'?'—':p.pf==='full'?'Full':'Capped',p.esi==='auto'?'Auto':p.esi==='yes'?'Yes':'—',p.exit&&p.exit<today?tag('Exited'):p.join>today?tag('Joining','warn'):tag('Active','good'),tool('employee:'+p.id,'Pencil','Edit employee')],[3],p))),btn('xlsx:employees','Export Excel','Download')))
+}
+const numberKeys=(obj)=>Object.keys(obj).filter(k=>typeof obj[k]==='number');
+function cleanNums(data,template){
+ for(const k of numberKeys(template)){
+  if(data[k]==='')data[k]=0;
+  if(!Number.isFinite(+data[k])||+data[k]<0||+data[k]>1e10)throw Error('Check the value for '+k+'.');
+  data[k]=+data[k]
+ }
+ return data
+}
+const validDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(date(s))===s;
+function validateEmployee(p,list){
+ if(!p.code||!p.name||!p.dept||!p.role)return 'Fill employee ID, name, designation and department.';
+ if(!validDate(p.join)||p.exit&&(!validDate(p.exit)||p.exit<p.join))return 'Check the joining and last working dates.';
+ if(!p.basic||!p.wage||p.wage>gross(p))return 'Enter basic pay and verified monthly wages up to the monthly gross.';
+ if(!Object.hasOwn(pfs,p.pf)||!Object.hasOwn(esis,p.esi)||!['yes','no'].includes(p.eps))return 'Check PF, EPS or ESIC coverage.';
+ if(p.uan&&!/^\d{12}$/.test(p.uan)||p.ip&&!/^\d{10}$/.test(p.ip))return 'Check UAN (12 digits) and ESIC IP number (10 digits).';
+ if(list.some(q=>q.id!==p.id&&(q.code.toLowerCase()===p.code.toLowerCase()||p.uan&&q.uan===p.uan||p.ip&&q.ip===p.ip)))return 'Employee ID, UAN or IP number already exists.';
+ for(let k of numberKeys(person))if(!Number.isInteger(p[k]*(['el','cl','sl'].includes(k)?2:1)))return 'Use whole rupees and half or whole leave days.';
+ return ''
+}
+function employee(id){
+ let list=co.people,prev=list.find(p=>p.id===id),i=list.length+1;
+ while(list.some(p=>p.code==='EMP-'+String(i).padStart(3,'0')))i++;
+ let p=prev||{...person,id:key(),code:'EMP-'+String(i).padStart(3,'0'),join:month+'-01'};
+ const field=(k,label,type='text',extra='')=>f(k,label,p[k],type,extra);
+ const body=(co.demo?note('This is a demo. '+btn('newCo','Set up company','','link')+' before entering real employee details.',true):'')+section('Employee details',prev?'Changes apply to every draft month. Finalized salary sheets are preserved.':'Fields marked * are required.')+
+ grid(field('name','Full name *','text','required')+field('code','Employee ID *','text','required')+field('dept','Department *','text','required list="depts"')+field('role','Designation *','text','required')+field('join','Joining date *','date','required')+field('exit','Last working day','date'))+
+ `<datalist id="depts">${[...new Set(list.map(x=>x.dept))].map(x=>'<option value="'+esc(x)+'">').join('')}</datalist>`+
+ section('Monthly salary • ₹','Enter full-month amounts. Leave, joining and exit proration use calendar days.')+
+ grid(nf('basic','Basic pay *',p.basic||'','required')+field('da','DA','number')+field('hra','HRA','number')+field('other','Other allowances','number')+field('pt','Professional tax','number')+field('tds','TDS','number'),3)+
+ '<div class="preview" id="grossPreview"></div>'+
+ section('Statutory coverage','Enter the verified full-month wage for PF and ESIC, including applicable wage adjustments. Use monthly overrides if their bases differ. Select Covered to continue ESIC through a contribution period.')+
+ grid(nf('wage','Statutory wage *',p.wage||'','required')+select('pf','Provident fund',pfs,p.pf)+select('eps','EPS member',{yes:'Yes',no:'No'},p.eps)+field('uan','UAN','text','inputmode="numeric" pattern="[0-9]{12}"')+select('esi','ESIC coverage',esis,p.esi)+field('ip','ESIC IP number','text','inputmode="numeric" pattern="[0-9]{10}"'),3)+
+ section('Opening leave • days','Set initial balances before the first recorded month.')+grid(['Earned','Casual','Sick'].map((t,i)=>field(['el','cl','sl'][i],t,'number','step="0.5"')).join(''),3)+
+ section('Bank details','Optional. The payslip shows only the last four account digits.')+grid(field('bank','Bank name')+field('account','Account number','text','inputmode="numeric" pattern="[0-9]{4,25}"')+field('ifsc','IFSC'),3);
+ modal(prev?'Edit employee':'Add employee',body,'Save employee',d=>{
+  let x=cleanNums({...p,...d},person),err=validateEmployee(x,list)||timeline(co,x);
+  if(err)return err;
+  if(prev)list[list.indexOf(prev)]=x;else list.push(x);
+  finish('Employee saved')
+ },{left:prev?btn('delete:'+id,'Remove','Trash2','btn danger'):'',preview:d=>{
+ const g=gross(d);$('#grossPreview').innerHTML=`<b>Monthly gross &nbsp; ${money(g)}</b> &nbsp; · &nbsp; Basic + DA &nbsp; ${money(num(d.basic)+num(d.da))}${d.wage&&d.wage<g/2?'<br>Review the wage definition. Entered wages are below half of gross.':''}`
+ }})
+}
+function removePerson(id){
+ if(Object.values(co.times).some(t=>t[id])||Object.values(co.locked).some(l=>l.rows.some(r=>r.id===id)))return fail('This employee has payroll history. Set a last working day to stop future pay.');
+ const p=co.people.find(p=>p.id===id);
+ modal('Remove employee',`<p>Remove ${esc(p.name)} from all draft months?</p>`,'Remove employee',()=>{co.people=co.people.filter(p=>p.id!==id);finish('Employee removed')},{size:'narrow'})
+}
+const employeeFields=Object.keys(person);
+function csvParse(s){
+ const all=[];let line=[],v='',quoted=false;
+ for(let i=0;i<s.length;i++){
+  const ch=s[i];
+  if(ch==='"'){if(quoted&&s[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+  else if(!quoted&&(ch===','||ch==='\n'||ch==='\r')){
+   line.push(v.trim());v='';
+   if(ch!==','){if(line.some(Boolean))all.push(line);line=[]}
+  }else v+=ch
+ }
+ if(quoted)throw Error('Unclosed quotation mark in CSV.');
+ line.push(v.trim());if(line.some(Boolean))all.push(line);return all
+}
+function importCSV(){
+ modal('Import employees',stack(note('Download the template, replace the example and save as UTF-8 CSV. Keep IDs as text. No existing records will be overwritten.'),'<div>'+btn('template','CSV template','Download')+'</div>',
+ '<p class="hint">Use YYYY-MM-DD for dates. Required columns are code, name, role, dept, join, basic and wage. For pf use cap, full or off. For eps use yes or no. For esi use auto, yes or off. Use rupees without commas and enter opening leave in days.</p>',
+ '<input type="file" class="input file" accept=".csv" required>'),'Import employees',async(_,form)=>{
+  let data=csvParse((await form.querySelector('[type=file]').files[0].text()).replace(/^\uFEFF/,''));
+  const head=data.shift();
+  if(!data.length||!head||head.some(k=>!employeeFields.includes(k))||new Set(head).size!==head.length)return 'Use the CSV template with the original column names.';
+  let list=co.people.slice();
+  for(let i=0;i<data.length;i++){
+   let p={...person,id:key()};
+   if(data[i].length!==head.length)return 'Check number of columns in row '+(i+2);
+   head.forEach((k,j)=>{if(data[i][j])p[k]=data[i][j]});
+   const err=validateEmployee(cleanNums(p,person),list);if(err)return 'Row '+(i+2)+' • '+err;
+   list.push(p)
+  }
+  co.people=list;finish(data.length+' employees imported','people')
+ })
+}
+
+const exportBtn=(t,l='Export Excel')=>(!closed&&['leave','salary'].includes(t)?btn('bulk','Bulk edit','Table2'):'')+btn('xlsx:'+t,l,'FileSpreadsheet');
+function leavePage(){
+ const a=rows.map(r=>r.a),closes=rows.map(r=>r.close);
+ return title('Leave & attendance',rows.length?exportBtn('leave'):'')+(!rows.length?noStaff():stack(
+ summary([['Paid leave',sum(rows,'leave')+' days'],['Unpaid leave',sum(a,'lop')+' days'],['EL encashed',sum(a,'enc')+' days'],['Encashment pay',money(sum(rows,'encash'))]]),
+ panel(ps,table(['Employee','>Paid leave','>Unpaid','>EL left','>CL left','>SL left','>Encashed','>Paid days',''],rows.map(r=>tr([who(r.p),r.leave,r.a.lop,r.close.el,r.close.cl,r.close.sl,r.a.enc,r.paid,closed?'':btn('leave:'+r.id,'Update','Pencil','btn small')],[1,2,3,4,5,6,7],r))),closed?'':btn('credit','Credit leave','Plus')),
+ note('EL is earned leave, CL is casual leave and SL is sick leave. Closing balances carry forward. Enter approved leave totals for each month. Paid leave is included in paid days. Only unpaid leave reduces regular pay.')))
+}
+function credit(){
+ if(closed)return;
+ modal('Credit leave to all',stack(note('Adds the same days to all '+rows.length+' employees in '+monthLabel(month)+', including joiners and exits. These are added to existing credits.'),
+ grid([['earn','Earned'],['casual','Casual'],['sick','Sick']].map(([k,l])=>nf(k,l,0,'step="0.5" required')).join(''),3)),'Add credits',d=>{
+  if(!d.earn&&!d.casual&&!d.sick)return 'Enter days to credit.';
+  let obj={...co,times:{...co.times,[month]:{...co.times[month]}}};
+  for(let r of rows){let a={...r.a};for(const k in d)a[k]+=d[k];obj.times[month][r.id]=a;let err=timeline(obj,r.p);if(err)return err}
+  co.times=obj.times;finish('Leave credited')
+ },{size:'narrow'})
+}
+function salaryPage(){
+ const bad=rows.filter(r=>issues(r));
+ return title('Salary sheet',rows.length?(closed?btn('final','Reopen','LockKeyholeOpen'):primary('final','Finalize','LockKeyhole')):'')+(!rows.length?noStaff():stack(
+ summary([['Employees',rows.length],['Gross earnings',money(sum(rows,'pay'))],['Deductions',money(sum(rows,'deduction'))],['Net pay',money(sum(rows,'net'))]]),
+ bad.length?note(esc(bad[0].p.name)+' • '+issues(bad[0])+' Review before finalizing.',true):'',
+ panel(ps,table(['Employee','>Paid days','>Gross pay','>PF','>ESIC','>Other cuts','>Net pay','>Actions'],rows.map(r=>tr([who(r.p),r.paid+' / '+r.days,money(r.pay),amount(r.pf),amount(r.esi),amount(r.deduction-r.pf-r.esi),`<b class="${issues(r)?'red':'green'}">${money(r.net)}</b>`,(!closed?tool('salary:'+r.id,'Pencil','Edit pay'):'')+tool('slip:'+r.id,'FileText','View payslip')],[1,2,3,4,5,6,7],r)),tr(['All employees','',money(sum(rows,'pay')),money(sum(rows,'pf')),money(sum(rows,'esi')),money(sum(rows,'deduction')-sum(rows,'pf')-sum(rows,'esi')),money(sum(rows,'net')),''],[2,3,4,5,6])),btn('go:slips','Payslips','Files')+exportBtn('salary')),
+ `<p class="hint">${closed?'Finalized. Reopen this month to make changes.':'Edit a row to adjust earnings, leave, tax or contributions. Other cuts include TDS, professional tax, advances and other deductions.'} Exports include all employees.</p>`))
+}
+function finalize(){
+ if(!rows.length)return;
+ if(closed)return modal('Reopen '+monthLabel(month)+'?',stack(note('Reopening removes the saved salary snapshot. The month will recalculate using today’s employee list, salaries and company settings. Download a backup first if you need the original.',true),check('confirm','Recalculate this month with the current records.')),'Reopen payroll',()=>{delete co.locked[month];finish('Payroll reopened')},{size:'narrow'});
+ const invalid=rows.find(r=>issues(r));if(invalid)return fail(invalid.p.name+' • '+issues(invalid));
+ modal('Finalize '+monthLabel(month),stack(summary([['Employees',rows.length],['Net pay',money(sum(rows,'net'))]]),
+ note('This saves a fixed copy of salaries, employee details and payslips. Payments and return filing are separate.'),
+ check('ok','I reviewed attendance, tax, contributions, bonus and other adjustments.')),'Finalize payroll',()=>{
+  co.locked[month]=copy({c:co.c,rows});finish('Payroll finalized')
+ },{size:'narrow'})
+}
+function saveEntry(r,a){
+ if(closed)return 'Reopen this month to make changes.';
+ const o={...co,times:{...co.times,[month]:{...co.times[month],[r.id]:a}}};
+ const err=timeline(o,r.p)||issues(calc(o,r.p,month,a));
+ if(err)return err;
+ co.times=o.times;finish('Monthly record saved')
+}
+function editMonth(id,mode){
+ if(closed)return;
+ const r=byId(id),{a,b,p}=r,leaveMode=mode==='leave',returnMode=mode==='returns';
+ const day=(k,t)=>nf(k,t,a[k],'step="0.5"'),rs=(k,t,ph='')=>nf(k,t,a[k],`placeholder="${ph}"`);
+ const leaves=section('Attendance • days',`${r.eligible} days in service this month. Opening balances are ${b.el} EL, ${b.cl} CL and ${b.sl} SL.`)+
+ grid(day('earn','Earned credit')+day('casual','Casual credit')+day('sick','Sick credit')+day('used','Earned taken')+day('cu','Casual taken')+day('su','Sick taken')+day('lop','Unpaid / LOP')+day('enc','EL to encash')+nf('encRate','₹ per EL day',a.encRate,`step="0.01" placeholder="${calc(co,p,month,{...a,encRate:''}).rate.toFixed(2)}"`),3);
+ const salary=section('Pay adjustments • ₹','One-time amounts. Tax and PT default to employee settings. Enter 0 to waive this month.')+
+ grid(rs('ot','Overtime pay')+rs('extra','Incentives / arrears')+rs('advance','Advance recovery')+rs('pt','Professional tax',p.pt)+rs('tds','TDS',p.tds)+rs('ded','Other deductions'),3);
+ const auto=calc(co,p,month,{...a,pfW:'',epsW:'',esiW:'',edliW:'',ncp:'',grossW:''});
+ const returns=section('Return inputs','Leave fields blank for automatic values. Overrides are fixed amounts for this month, even if attendance changes.')+
+ grid((r.pfOn?rs('grossW','ECR gross wage',auto.grossW)+rs('pfW','EPF wage',auto.pfW)+(p.eps==='yes'?rs('epsW','EPS wage',auto.epsW):'')+rs('edliW','EDLI wage',auto.edliW)+rs('ncp','NCP days',auto.ncp)+rs('refund','PF refund reported'):'')+
+ (r.esiOn?rs('esiW','ESI wage',auto.esiW)+f('reason','ESI reason code',a.reason,'text','inputmode="numeric" pattern="[0-9]{1,2}"'):'')
+ ,3);
+ const rec=d=>cleanNums({...a,...d},entry);
+ const body=`<div class="between wrap">${who(p)}${tag(monthLabel(month))}</div>`+(returnMode?returns:leaves+(leaveMode?'':salary+(r.pfOn||r.esiOn?returns:'')))+
+ '<br>'+f('comment','Internal note',a.comment)+'<div class="preview" id="live"></div>';
+ modal(leaveMode?'Leave & encashment':returnMode?'Review statutory wages':'Edit monthly pay',body,'Save changes',d=>saveEntry(r,rec(d)),{preview:d=>{
+  const x=calc(co,p,month,rec(d));
+  $('#live').innerHTML=`<div class="between wrap"><b>${x.paid} paid days · EL ${x.close.el} / CL ${x.close.cl} / SL ${x.close.sl}</b><b>Net pay ${money(x.net)}</b></div>Encashment ${money(x.encash)} &nbsp; · &nbsp; PF ${money(x.pf)} &nbsp; · &nbsp; ESIC ${money(x.esi)}${issues(x)?'<br><span class="red">'+issues(x)+'</span>':''}`
+ }})
+}
+function slipsPage(){
+ return title('Payslips',rows.length?primary('print','Print all / PDF','Printer'):'')+(!rows.length?noStaff():panel(ps,table(['Employee','Department','>Gross','>Deductions','>Net pay','>Payslip'],rows.map(r=>tr([who(r.p),esc(r.p.dept),money(r.pay),money(r.deduction),'<b>'+money(r.net)+'</b>',btn('slip:'+r.id,'Preview','Eye','btn small')+tool('print:'+r.id,'Printer','Print or save PDF')],[2,3,4,5],r))),tag(rows.length+' payslips')))
+}
+function sheet(r){
+ const {p,a}=r,earn=[['Basic pay',r.basic],['Dearness allowance',r.da],['HRA',r.hra],['Other allowances',r.other],['Overtime',a.ot],['Incentives / arrears',a.extra],['Leave encashment',r.encash],['Bonus',r.bonus],['Gratuity',r.grat]],ded=[['Provident fund',r.pf],['ESIC',r.esi],['Professional tax',r.pt],['TDS',r.tds],['Advance recovery',a.advance],['Other deductions',a.ded]];
+ const mask=s=>s?'•••• '+s.slice(-4):'—';
+ return `<article class="sheet"><div class="between brandrow"><div><h2>${esc(cfg.name)}</h2><p class="hint">${esc(cfg.address)}</p></div><div class="right"><h3>${co.demo?'SAMPLE · ':''}${closed?'PAYSLIP':'DRAFT PAYSLIP'}</h3>${monthLabel(month)}</div></div>
+ <div class="sheetgrid">${[['Employee',p.name],['Employee ID',p.code],['Designation',p.role],['Department',p.dept],['Joined',nice(p.join)],['Bank account',mask(p.account)],['UAN',mask(p.uan)],['ESIC IP',mask(p.ip)],['Paid days',r.paid+' / '+r.days],['Paid leave',r.leave],['Unpaid days',a.lop],['EL encashed',a.enc]].map(([n,v])=>`<div><small>${n}</small><b>${esc(v)}</b></div>`).join('')}</div>
+ ${table(['Earnings','>Amount (₹)','Deductions','>Amount (₹)'],earn.map(([k,v],i)=>tr([k,fmt.format(v),ded[i]?.[0]||'',ded[i]?fmt.format(ded[i][1]):''],[1,3])),tr(['Gross pay',fmt.format(r.pay),'Total deductions',fmt.format(r.deduction)],[1,3]),'slip-'+r.id)}
+ <div class="total between"><h3>Net pay</h3><b>${money(r.net)}</b></div>
+ <p class="hint">Closing leave balance &nbsp; • &nbsp; Earned ${r.close.el} &nbsp; · &nbsp; Casual ${r.close.cl} &nbsp; · &nbsp; Sick ${r.close.sl}</p>
+ <div class="printfooter">Computer-generated payslip &nbsp; · &nbsp; Confidential &nbsp; · &nbsp; ${monthLabel(month)}</div></article>`
+}
+function slip(id){modal('Payslip preview · Net '+money(byId(id).net),sheet(byId(id)),'',null,{size:'wide',left:primary('print:'+id,'Print / Save PDF','Printer')})}
+function printSlips(id){
+ const list=id?[byId(id)]:rows;
+ dlg.close();$('#paper').innerHTML=list.map(sheet).join('');
+ const t=document.title;document.title=(co.demo?'Sample ':'')+'Payslip '+month+(id?' '+list[0].p.code:'');
+ window.print();document.title=t;
+}
+window.addEventListener('afterprint',()=>{$('#paper').innerHTML=''})
+
+function bulk(){
+ if(closed)return;
+ const leave=page==='leave',head=leave?{earn:'EL credit',casual:'CL credit',sick:'SL credit',used:'EL taken',cu:'CL taken',su:'SL taken',lop:'Unpaid',enc:'Encash EL'}:{lop:'Unpaid days',ot:'Overtime ₹',extra:'Extras ₹',advance:'Advance ₹',pt:'PT ₹',tds:'TDS ₹',ded:'Other cuts ₹'};
+ const keys=Object.keys(head);
+ const cell=(r,k)=>`<input class="input" data-field="${k}" type="number" min="0" max="${leave||k==='lop'?1000:100000000}" step="${leave||k==='lop'?0.5:1}" value="${r.a[k]}" placeholder="${['pt','tds'].includes(k)?r.p[k]:0}" aria-label="${esc(r.p.name+' '+head[k])}">`;
+ const tbl=table(['Employee',...Object.values(head),'>Net pay'],rows.map(r=>tr([who(r.p),...keys.map(k=>cell(r,k)),`<b class="green">${money(r.net)}</b>`],[keys.length+1])),'','bulk');
+ modal('Bulk edit • '+monthLabel(month),`<p class="hint" style="margin-bottom:14px">Enter ${leave?'monthly totals in days':'unpaid days and amounts in rupees'}. Select a cell to paste a numeric block from Excel in the same row order. ${leave?'Credits replace this month’s existing credits.':'Blank PT and TDS use employee defaults.'}</p>`+tbl,'Save changes',()=>{
+  if(problem)return problem;
+  const out={...co,times:{...co.times,[month]:{...co.times[month]}}};
+  let changed=0;
+  for(let [i,r] of rows.entries()){
+   const a=readCells(i);
+   if(!keys.some(k=>a[k]!==r.a[k]))continue;
+   out.times[month][r.id]=a;
+   const err=issues(calc(out,r.p,month,a))||timeline(out,r.p);
+   if(err){trs[i].scrollIntoView({block:'center'});return r.p.name+' • '+err}
+   changed++
+  }
+  co.times=out.times;finish(changed+' monthly records updated')
+ },{size:'bulk',left:'<b id="bulkTotal"></b>'});
+ let problem='';
+ const trs=[...$('#bulk tbody').rows],cells=trs.map(tr=>[...tr.querySelectorAll('input')]),nets=rows.map(r=>r.net);
+ const readCells=i=>({...rows[i].a,...Object.fromEntries(cells[i].map((c,j)=>[keys[j],c.value===''&&['tds','pt'].includes(keys[j])?'':num(c.value)]))});
+ const update=i=>{
+  const r=calc(co,rows[i].p,month,readCells(i)),el=trs[i].lastElementChild.firstElementChild;
+  el.textContent=money(r.net);el.className=issues(r)?'red':'green';el.title=issues(r);
+  nets[i]=r.net;
+ };
+ const total=()=>$('#bulkTotal').textContent='Net pay '+money(nets.reduce((a,b)=>a+b,0));
+ total();
+ $('#bulk').oninput=e=>{problem='';fail('');update(e.target.closest('tr').sectionRowIndex);total()};
+ $('#bulk').onpaste=e=>{
+  if(!e.target.matches('input'))return;
+  const text=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n+$/,'');
+  if(!/[\n\t]/.test(text))return;
+  e.preventDefault();
+  const row=e.target.closest('tr').sectionRowIndex,col=cells[row].indexOf(e.target),data=text.split('\n').map(line=>line.split('\t').map(x=>x.trim().replaceAll(',','')));
+  if(data.length+row>cells.length||data.some(line=>line.length+col>keys.length||line.some(x=>x&&!/^\d+(\.\d+)?$/.test(x)))){
+   problem='Paste only non-negative numbers within the grid. Leave out headers, IDs and totals.';return fail(problem)
+  }
+  problem='';fail('');
+  data.forEach((line,i)=>{line.forEach((x,j)=>cells[row+i][col+j].value=x);update(row+i)});total()
+ };
+}
+
+function benefits(){
+ const bonus=tab==='bonus',n=rows.filter(r=>r.a[tab]).length;
+ return title('Bonus & gratuity',rows.length?exportBtn('benefits'):'')+(!rows.length?noStaff():stack(
+ summary([['Bonus in payroll',money(sum(rows,'bonus'))],['Gratuity in payroll',money(sum(rows,'grat'))],['Leave encashment',money(sum(rows,'encash'))]]),
+ `<div class="tabs">${['bonus','grat'].map((k,i)=>btn('tab:'+k,i?'Gratuity':'Annual bonus','',tab===k?'chosen':'')).join('')}</div>`,
+ note(bonus?'Estimate annual bonus for a constant wage, or enter a verified amount for salary changes and other cases. Confirm the applicable minimum wage and days worked.':'Estimate gratuity for a monthly-rated employee. Check continuity of service and eligibility before adding a settlement. Update the employee’s exit date separately.'),
+ panel(ps,table(['Employee','Joined',bonus?'>Monthly wage':'Service to exit / month end',bonus?'Accounting year':'Settlement date','>Added to pay',''],rows.map(r=>{
+  const p=r.p,v=r.a[tab],dt=p.exit&&p.exit<end(month)?p.exit:end(month);
+  return tr([who(p),nice(p.join),bonus?money(p.wage):service(p.join,dt).fraction.toFixed(2)+' years',v?(bonus?esc(v.year)+'–'+(+v.year+1):nice(v.exit)):'—','<b>'+amount(r[tab])+'</b>',closed?'':btn('benefit:'+r.id,v?'Review':'Calculate','Calculator','btn small')],bonus?[2,4]:[4],p)
+ })),tag(n+' recorded')),btn('go:leave','Manage leave encashment '+ic('ArrowRight',15),'','link')))
+}
+function payout(b,d,p){
+ if(b){
+  const limit=Math.max(cfg.bonusCap,+d.minimum),base=Math.min(+d.salary,limit);
+  const annual=set(d.annual)?+d.annual:base*d.months;
+  const eligible=d.salary<=cfg.bonusLimit&&d.days>=30;
+  const estimate=eligible?Math.max(100,round(annual*(d.rate==='min'?1/12:d.percent/100))):0;
+  return {estimate,detail:eligible?`Monthly base ${money(base)} · Eligible earnings ${money(annual)}`:'Outside standard eligibility for the entered days or wages.'}
+ }
+ const s=service(p.join,d.exit),fixed=d.kind==='fixed',special=d.kind==='death';
+ const years=fixed||special?s.fraction:s.credit,eligible=special||s.years>=(fixed?1:5);
+ const estimate=eligible?Math.min(cfg.gratCap,round(d.salary*15/26*years)):0;
+ return {estimate,detail:eligible?`${+years.toFixed(3)} years × ${money(d.salary)} × 15 ÷ 26, capped at ${money(cfg.gratCap)}`:'Service is below the standard threshold for this selection.'}
+}
+function benefit(id){
+ if(closed)return;
+ const r=byId(id),p=r.p,b=tab==='bonus',v=r.a[tab],y=+month.slice(0,4)-(+month.slice(5)<4?2:1);
+ const d={year:y,salary:p.wage,months:12,days:'',minimum:cfg.minWage||'',annual:'',rate:'min',percent:10,exit:p.exit||end(month),kind:'regular',manual:'',...v};
+ const fields=b?grid(nf('year','Accounting year starts',d.year,'max="2099" required')+nf('salary','Monthly wage (₹)',d.salary,'required')+nf('minimum','Applicable minimum wage (₹)',d.minimum)+nf('days','Qualifying days worked',d.days,'max="366" step="0.5" required')+nf('months','Paid month equivalents',d.months,'max="12" step="0.001" required')+nf('annual','Eligible annual base override (₹)',d.annual)+select('rate','Bonus rate',{min:'8⅓% • minimum',custom:'Custom rate'},d.rate)+nf('percent','Custom rate (%)',d.percent,'step="0.01" max="20"')):grid(
+ f('exit','Last day of service',d.exit,'date',`required min="${p.join}" max="${end(month)}"`)+nf('salary','Last monthly wage (₹)',d.salary,'required')+select('kind','Reason',{regular:'Regular retirement / resignation',fixed:'Fixed term expiry • pro rata',death:'Death • pro rata'},d.kind,'full'));
+ modal(b?'Annual bonus':'Gratuity settlement',stack(
+ `<div class="between wrap">${who(p)}${tag(monthLabel(month))}</div>`,
+ note(b?`Standard check uses 30 days and wages up to ${money(cfg.bonusLimit)}. The calculation ceiling is the higher of ${money(cfg.bonusCap)} and minimum wage. Use verified annual base for partial or changing wages.`:'Regular calculation uses 5 years and rounds up service beyond 6 extra months. Fixed-term expiry uses a one-year check. For exceptions, enter a verified payment.'),
+ fields,nf('manual','Verified payment override (₹) • optional',d.manual),
+ '<div class="preview" style="margin:0" id="estimate"></div>',check('verified','I checked eligibility, the wage basis and the amount to include in payroll.')),v?'Update payroll':'Add to payroll',x=>{
+  if(b&&(x.year<1900||x.rate==='custom'&&x.percent<100/12))return 'Check accounting year and custom rate (at least 8⅓%).';
+  if(b&&x.year+1<+p.join.slice(0,4))return 'This accounting year is before the employee joined.';
+  if(b&&!x.minimum&&!set(x.manual)&&!set(x.annual))return 'Enter applicable minimum wage or a verified base or payment.';
+  if(b&&x.months===0&&!x.annual&&!x.manual)return 'Enter paid months or a verified base or payment.';
+  let pay=set(x.manual)?x.manual:payout(b,x,p).estimate;
+  if(!(pay>0))return 'No payment to add. Check the inputs.';
+  for(let [m,t] of Object.entries(co.times)){
+   const z=t[id]?.[tab];if(m!==month&&z&&(!b||z.year===x.year))return 'Already recorded in '+monthLabel(m)+'. Review that payment first.'
+  }
+  return saveEntry(r,{...r.a,[tab]:{...x,pay}})
+ },{left:v?btn('unpost:'+id,'Remove payment','Trash2','btn danger'):'',preview:(x,form)=>{
+  if(b)form.elements.percent.disabled=x.rate==='min';
+  const z=payout(b,x,p);$('#estimate').innerHTML=`${z.detail}<br>Estimate ${money(z.estimate)} &nbsp; · &nbsp; <b>Payment ${money(set(x.manual)?x.manual:z.estimate)}</b>`
+ }})
+}
+function unpost(id){
+ const r=byId(id);modal('Remove payment?',`<p>Remove ${money(r[tab])} from ${esc(r.p.name)}’s pay in ${monthLabel(month)}?</p>`,'Remove',()=>{let a={...r.a};delete a[tab];return saveEntry(r,a)},{size:'narrow'})
+}
+
+function returnRows(pf){return rows.filter(r=>pf?r.pfOn:r.esiOn)}
+function retIssue(r,pf){
+ const {p,a}=r;
+ if(issues(r))return issues(r);
+ if(pf){
+  if(!/^\d{12}$/.test(p.uan)||!co.demo&&p.uan.startsWith('0'))return 'Check UAN';
+  if(!/^[a-zA-Z .'-]+$/.test(p.name))return 'Verify ECR member name';
+  if(a.lop%1&&!set(a.ncp))return 'Confirm NCP days';
+  if(r.epsW>(month<'2026-09'?15000:cfg.pfCap)||r.edliW>(month<'2026-09'?15000:cfg.pfCap))return 'Review wage cap';
+  if(month==='2026-09'&&!set(a.pfW))return 'Enter verified split wages';
+ }else{
+  if(!/^\d{10}$/.test(p.ip)||!co.demo&&/^0{10}$/.test(p.ip))return 'Check IP number';
+  if(!r.paid&&!a.reason)return 'Enter zero-day reason';
+  if(r.paid%1)return 'Check partial day in portal';
+ }
+ return ''
+}
+function returns(pf){
+ const kind=pf?'pf':'esi',list=returnRows(pf),bad=list.filter(r=>retIssue(r,pf));
+ const exportCode=pf?'ECR text':'ESIC Excel';
+ return title(pf?'PF return':'ESIC return',list.length?primary('return:'+kind,exportCode,'Download'):'')+(!list.length?empty('No covered employees','Check coverage in employee details and the selected month.',btn('go:people','Employees','Users')):stack(
+ summary(pf?[['PF members',list.length],['Employee PF',money(sum(list,'pf'))],['Employer EPF',money(sum(list,'erPF'))],['Employer EPS',money(sum(list,'eps'))]]:[['ESIC members',list.length],['Insurable wages',money(sum(list,'esiW'))],['Employee ESIC',money(sum(list,'esi'))],['Employer ESIC',money(sum(list,'erESI'))]]),
+ note((co.demo?'<b>Sample data. Do not upload.</b> ':'')+(pf?'11-field ECR draft. Check UAN, name, EPS membership, non-contributing days and wage bases. Employer totals exclude EDLI premium and administration fees.':'Monthly contribution worksheet. Transfer the six columns to the latest ESIC portal template. Check IP numbers, exit dates and reason codes.')+(month==='2026-09'&&pf?' September 2026 has a mid-month change. Verify and enter split wages manually.':'')+' No online submission.',co.demo||!!bad.length),
+ bad.length?note(bad.length+' records need review. '+(closed?'Reopen payroll to correct the snapshot.':'Edit IDs under Employees and wages in the table below.'),true):'',
+ panel(list.map(r=>r.p),table(pf?['Employee','UAN','>EPF wages','>EE PF','>ER EPF','>EPS','>NCP','Check','']:['Employee','IP number','>Paid days','>ESI wages','>Employee','>Employer','Check',''],
+ list.map(r=>{
+  const issue=retIssue(r,pf);
+  return tr([who(r.p),esc((pf?r.p.uan:r.p.ip)||'—'),...(pf?[money(r.pfW),money(r.pf),money(r.erPF),money(r.eps),r.ncp]:[r.paid,money(r.esiW),money(r.esi),money(r.erESI)]),issue?tag(issue,'warn'):tag('OK','good'),closed?'':tool('returns:'+r.id,'Pencil','Edit return inputs')],pf?[2,3,4,5,6]:[2,3,4,5],r)
+ })),exportBtn(kind,'Contribution register')),
+ `<p class="hint">${pf?'Establishment':'Employer code'} &nbsp; ${esc((pf?cfg.pfCode:cfg.esiCode)||'Not entered')} &nbsp; · &nbsp; Check totals against the portal before filing.</p>`))
+}
+function ecrRow(r){return [r.p.uan,r.p.name,r.grossW,r.pfW,r.epsW,r.edliW,r.pf,r.eps,r.erPF,r.ncp,r.a.refund]}
+function esiRow(r){return [r.p.ip,r.p.name,r.paid,r.esiW,r.a.reason,r.p.exit?.startsWith(month)?r.p.exit.split('-').reverse().join('/'):'']}
+function downloadReturn(pf){
+ const list=returnRows(pf),invalid=list.filter(r=>retIssue(r,pf));
+ if(!list.length)return;
+ if(invalid.length&&(pf||invalid.some(r=>retIssue(r,false)!=='Check partial day in portal'))){
+  return modal('Review before export',stack(note('Correct the following records before downloading the return draft. The contribution register is still available.',true),
+  invalid.map(r=>`<div class="between wrap">${who(r.p)}<span>${retIssue(r,pf)}</span></div>`).join('')),'',null,{left:btn(closed?'go:salary':'go:people',closed?'Salary sheet':'Employees','ArrowRight')})
+ }
+ modal(pf?'Download ECR text':'Download ESIC worksheet',stack(note((co.demo?'Sample IDs only. Never file this example. ':closed?'':'This month is still a draft. ')+(pf?'Check all 11 fields against the latest EPFO validations.':'Copy the data into the current portal template and review partial days and exits. This workbook is for preparation.'),true),check('ok','I understand that downloading does not file a return.')),'Download',()=>{
+  if(pf)download(filename('PF-ECR','txt'),list.map(r=>ecrRow(r).join('#~#')).join('\r\n'),'text/plain');
+  else workbook('ESIC-Monthly',[['IP Number','IP Name','No. of Days for which wages paid/payable during the month','Total Monthly Wages','Reason Code for Zero workings days','Last Working Day'],...list.map(esiRow)]);
+  dlg.close()
+ },{size:'narrow'})
+}
+
+function filename(n,ext){return (co.demo?'SAMPLE-':'')+(closed?'':'Draft-')+n+'-'+month+'.'+ext}
+function download(name,content,type){
+ let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function csvTemplate(){
+ let p={...person,code:'EMP-001',name:'Example Employee',role:'Supervisor',dept:'Operations',join:month+'-01',basic:16000,hra:4000,wage:16000,el:10,cl:4,sl:5};
+ download('Vetan-Employees.csv','\ufeff'+employeeFields.join(',')+'\r\n'+employeeFields.map(k=>p[k]).join(','),'text/csv;charset=utf-8')
+}
+const encoder=new TextEncoder();
+function zip(files){
+ const u=(...ns)=>new Uint8Array(ns.flatMap(n=>[n&255,n>>>8&255])),l=n=>u(n,n>>>16);
+ const crcTable=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n});
+ let offset=0,len=0,count=0,body=[],central=[];
+ for(const [file,data] of Object.entries(files)){
+  const name=encoder.encode(file),bytes=encoder.encode(data);
+  let crc=0xffffffff;for(let b of bytes)crc=crcTable[(crc^b)&255]^(crc>>>8);
+  const common=[u(20,0,0,0,33),l(crc^0xffffffff),l(bytes.length),l(bytes.length),u(name.length,0)];
+  body.push(l(0x04034b50),...common,name,bytes);
+  central.push(l(0x02014b50),u(20),...common,u(0,0,0),l(0),l(offset),name);
+  offset+=30+name.length+bytes.length;len+=46+name.length;count++
+ }
+ return new Blob([...body,...central,l(0x06054b50),u(0,0,count,count),l(len),l(offset),u(0)])
+}
+function colName(n){return (n>=26?colName(Math.floor(n/26)-1):'')+String.fromCharCode(n%26+65)}
+function workbook(name,grid,total=false){
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const endCell=colName(grid[0].length-1)+(grid.length-(total?1:0));
+ const cols=grid[0].map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.max(13,Math.min(36,Math.max(...grid.slice(0,80).map(r=>String(r[i]??'').length))+4))}" customWidth="1"/>`).join('');
+ const data=grid.map((r,i)=>`<row r="${i+1}" ht="${i?21:36}" customHeight="1">${r.map((v,j)=>{
+  const isNum=typeof v==='number',s=!i?1:total&&i===grid.length-1?3:isNum&&Number.isInteger(v)?2:0;
+  return `<c r="${colName(j)}${i+1}" s="${s}" t="${isNum?'n':'inlineStr'}">${isNum?'<v>'+v+'</v>':'<is><t xml:space="preserve">'+esc(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is>'}</c>`
+ }).join('')}</row>`).join('');
+ const file=zip({
+ '[Content_Types].xml':`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${mime}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${mime}styles+xml"/></Types>`,
+ '_rels/.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+ 'xl/workbook.xml':`<workbook xmlns="${ns}" xmlns:r="${rel}"><sheets><sheet name="${name.slice(0,31)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+ 'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,
+ 'xl/styles.xml':`<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF12344A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF067668"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf xfId="0" numFmtId="0" fontId="0" fillId="0" borderId="0"/><xf xfId="0" fontId="1" fillId="2" borderId="0" applyFill="1" applyFont="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf xfId="0" numFmtId="3" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/><xf xfId="0" fontId="1" fillId="3" borderId="0" applyFill="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+ 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${data}</sheetData><autoFilter ref="A1:${endCell}"/></worksheet>`
+ });
+ download(filename(name,'xlsx'),file,mime+'sheet')
+}
+function excel(k){
+ let h,data,name,totalFrom;
+ if(k==='employees'){
+  h=employeeFields;data=co.people.map(p=>h.map(k=>p[k]));name='Employees'
+ }else if(k==='pf'){
+  h=['UAN','Member name','Gross wages','EPF wages','EPS wages','EDLI wages','EE EPF','EPS','ER EPF','NCP days','Refund','Employee ID'];data=returnRows(true).map(r=>[...ecrRow(r),r.p.code]);name='PF-Register'
+ }else if(k==='esi'){
+  h=['IP number','Name','Paid days','ESI wages','Reason code','Last day','Employee ESI','Employer ESI','Employee ID'];data=returnRows(false).map(r=>[...esiRow(r),r.esi,r.erESI,r.p.code]);name='ESIC-Register'
+ }else{
+  const base=['Employee ID','Employee name','Department','Period'],prefix=r=>[r.p.code,r.p.name,r.p.dept,month];
+  if(k==='leave'){
+   h=[...base,'EL open','CL open','SL open','EL credit','CL credit','SL credit','EL used','CL used','SL used','Unpaid','EL encashed','Encashment ₹','EL close','CL close','SL close','Paid days'];
+   data=rows.map(r=>[...prefix(r),r.b.el,r.b.cl,r.b.sl,r.a.earn,r.a.casual,r.a.sick,r.a.used,r.a.cu,r.a.su,r.a.lop,r.a.enc,r.encash,r.close.el,r.close.cl,r.close.sl,r.paid]);name='Leave';totalFrom=4
+  }else if(k==='benefits'){
+   h=[...base,'Joined','Bonus year starts','Settlement date','Bonus ₹','Gratuity ₹','EL encashment ₹'];
+   data=rows.map(r=>[...prefix(r),r.p.join,r.a.bonus?.year||'',r.a.grat?.exit||'',r.bonus,r.grat,r.encash]);name='Benefits';totalFrom=7
+  }else{
+   h=[...base,'Monthly gross','Paid days','Unpaid days','Basic','DA','HRA','Other allowances','Overtime','Incentives / arrears','Encashment','Bonus','Gratuity','Gross earnings','Employee PF','Employee ESI','Professional tax','TDS','Advance recovery','Other deductions','Total deductions','Net pay','Employer EPF','Employer EPS','Employer ESI','Note'];
+   data=rows.map(r=>[...prefix(r),gross(r.p),r.paid,r.a.lop,r.basic,r.da,r.hra,r.other,r.a.ot,r.a.extra,r.encash,r.bonus,r.grat,r.pay,r.pf,r.esi,r.pt,r.tds,r.a.advance,r.a.ded,r.deduction,r.net,r.erPF,r.eps,r.erESI,r.a.comment]);name='Salary';totalFrom=4
+  }
+ }
+ if(totalFrom)data.push(h.map((_,i)=>i===0?'Total':i>=totalFrom&&typeof data[0]?.[i]==='number'?sum(data,i):''));
+ workbook(name,[h,...data],!!totalFrom)
+}
+
+function orgs(){
+ modal('Switch company',stack(...db.companies.map(o=>btn('switch:'+o.key,`<span class="emblem">${ic('Building2')}</span><span class="grow">${esc(o.c.name)} ${o.demo?tag('Demo','warn'):''}<small>${o.people.length} employees</small></span>${o.key===co.key?ic('Check'):''}`,'','orgitem')),primary('newCo','Set up company','Plus'),btn('go:backup','Restore from backup','DatabaseBackup')),'',null,{size:'narrow'})
+}
+function orgFields(c){return grid(f('name','Company name *',c.name,'text','required','full')+f('address','Office address',c.address,'text','','full')+f('pfCode','PF establishment ID',c.pfCode)+f('esiCode','ESIC employer code',c.esiCode))}
+function newCo(){
+ modal('Set up company',stack(orgFields(defaults),note('Your new company starts empty. Check company settings before processing pay. Records stay in this browser.')),'Create company',d=>{
+  if(!d.name)return 'Enter the company name.';
+  const o=company(d);db.companies.push(o);db.selected=o.key;month=current;finish('Company created','settings')
+ },{size:'narrow'})
+}
+const ref=(u,s)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${s} ${ic('ExternalLink',13)}</a>`;
+function settings(){
+ const d=profile,n=(k,label,opts='')=>nf(k,label,d[k],'required '+opts),rate=(k,t)=>n(k,t,'step="0.01" max="100"');
+ return title('Company settings',btn('orgs','Switch company','Building2'),false,false)+stack(
+ co.demo?note('You are editing the sample company. '+btn('newCo','Set up your own company','','link')+' to start with blank records.',true):'',
+ `<form id="settings" class="card pad"><div style="max-width:900px">
+ ${section('Company details','Details appear on payslips. Changes apply to all draft months.')+orgFields(d)}
+ ${section('Provident fund','Set PF and EPS membership per employee. The cap applies to capped PF, EPS and EDLI. For dates before September 2026 the preset is ₹15,000. Verify split wages for September 2026.')+
+ grid(rate('pfRate','PF each side (%)')+rate('epsRate','EPS from employer (%)')+n('pfCap','Monthly ceiling (₹)'),3)}
+ ${section('ESIC','Auto mode checks full-month statutory wages. Set coverage manually for exceptions and continuation. The employee exemption compares monthly wages divided by 26 with the daily limit.')+
+ grid(n('esiLimit','Auto coverage limit (₹)')+n('esiEx','Daily exemption (₹)')+rate('esiEE','Employee (%)')+rate('esiER','Employer (%)'))}
+ ${section('Leave encashment','Enter an individual daily rate in Leave & attendance to override these company defaults.')+
+ grid(select('encBase','Monthly basis',{wage:'Statutory wage',basic:'Basic + DA',gross:'Gross salary'},d.encBase)+n('div','Days per month','max="31"'))}
+ ${section('Annual bonus & gratuity','Defaults use central references. Enter the applicable monthly minimum wage and confirm rates for your establishment and state.')+
+ grid(n('bonusLimit','Bonus eligibility limit (₹)')+n('bonusCap','Bonus calculation ceiling (₹)')+n('minWage','Minimum wage (₹)')+n('gratCap','Gratuity cap (₹)'))}
+ <div class="error" id="settingsError"></div><div class="actions" style="margin-top:20px"><button type="submit" class="btn primary">${ic('Save')} Save settings</button></div></div></form>`,
+ `<div class="card pad helptext"><details><summary>Calculation notes and official references</summary>
+ <p>For monthly-rated staff. Proration uses calendar days in service less unpaid leave. Each earning rounds to rupees. Professional tax and TDS are manual. Verify the wage definition, including any allowance add-back. The entered statutory wage is prorated for PF and ESIC. Adjust return wages for any applicable extra payments. EPS is carved out of the employer share. ESIC shares round up separately. Special schemes, state-specific exceptions, interest, penalties, admin fees and online filing are outside this tool.</p>
+ <div class="stack">${ref('https://www.labour.gov.in/offerings/schemes-and-services/details/labour-codes-gzNzQzMtQWa','Ministry of Labour • wage definition, codes and FAQs')}
+ ${ref('https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310973','EPFO • revised ceiling from 17 September 2026')}
+ ${ref('https://www.epfindia.nic.in/site_docs/PDFs/EPFOUnifiedPortal/ProcessFlow_ECR2.0.pdf','EPFO • ECR fields')}
+ ${ref('https://egazette.gov.in/WriteReadData/2026/272366.pdf','Social Security Rules • ESIC contributions')}
+ ${ref('https://egazette.gov.in/WriteReadData/2026/275747.pdf','Bonus eligibility • central notification')}
+ ${ref('https://egazette.gov.in/WriteReadData/2026/275741.pdf','Bonus calculation • central notification')}
+ ${ref('https://www.indiacode.nic.in/bitstream/123456789/16823/1/a2020-36.pdf','Social Security Code • section 53 on gratuity')}</div></details></div>`)
+}
+function validConfig(c){
+ return c.name&&c.div>=1&&c.pfRate>=c.epsRate&&c.pfCap>0&&c.bonusLimit>0&&c.bonusCap>0&&c.gratCap>0
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='settings')return;
+ e.preventDefault();const d=values(e.target);
+ if(!validConfig(d))return $('#settingsError').textContent='Check the company name, positive limits, divisor and EPS rate. EPS cannot exceed the PF rate.';
+ co.c=d;finish('Company settings saved','people')
+});
+function backupPage(){
+ return title('Backup & restore','',false,false)+stack(
+ note('Use the same browser profile and app address. Clearing site data or using private browsing can make records unavailable. Back up each company before changing computers. This device does not sync with other devices.',true),
+ `<div class="card pad">${stack('<h2>'+esc(profile.name)+'</h2>',`<p>${co.people.length} employees · ${Object.keys(co.locked).length} finalized months</p>`,'<p>Download this company’s employees, settings, leave, payments and finalized months. Backups and browser data are unencrypted and may contain bank or statutory IDs. Restrict access to this device and the files.</p>','<div>'+primary('backup','Download backup','Download')+'</div>')}</div>`,
+ `<div class="card pad">${stack('<h2>Restore a company</h2>','<p>Choose a trusted Vetan JSON backup. It will open as a separate company and leave existing records unchanged.</p>','<div>'+btn('restore','Choose backup','Upload')+'</div>')}</div>`,
+ '<div>'+btn('orgs','Switch company','Building2')+'</div>')
+}
+function ensure(ok){if(!ok)throw Error('Invalid or incompatible Vetan backup. Choose an original JSON backup.')}
+function validateBackup(o){
+ const uuid=s=>typeof s==='string'&&/^[0-9a-f-]{36}$/.test(s),ym=s=>/^(20\d\d)-(0[1-9]|1[0-2])$/.test(s);
+ function checkObject(a,model){
+  ensure(a&&typeof a==='object');
+  for(let [k,v] of Object.entries(model))ensure(typeof v==='number'?typeof a[k]==='number'&&Number.isFinite(a[k])&&a[k]>=0:typeof a[k]==='string'&&a[k].length<=500)
+ }
+ function emp(p){checkObject(p,person);ensure(uuid(p.id)&&!validateEmployee(p,[]))}
+ function config(c){checkObject(c,defaults);ensure(validConfig(c))}
+ function record(a){
+  checkObject(a,Object.fromEntries(Object.entries(entry).filter(([k,v])=>v!==''||['reason','comment'].includes(k))));
+  for(let k in entry)if(entry[k]===''&&!['reason','comment'].includes(k))ensure(a[k]===''||typeof a[k]==='number'&&a[k]>=0);
+  for(let k of ['bonus','grat'])if(a[k]){
+   ensure(typeof a[k].pay==='number'&&a[k].pay>=0);
+   for(let v of Object.values(a[k]))ensure(typeof v==='number'||typeof v==='boolean'||typeof v==='string'&&/^[a-zA-Z0-9.-]*$/.test(v))
+  }
+ }
+ ensure(o&&typeof o.demo==='boolean'&&Array.isArray(o.people)&&o.times&&o.locked);config(o.c);
+ const ids=new Set();for(let p of o.people){emp(p);ensure(!ids.has(p.id));ids.add(p.id)}
+ for(let [m,t] of Object.entries(o.times)){ensure(ym(m));for(let [id,a] of Object.entries(t)){ensure(ids.has(id));record(a)}}
+ for(let [m,z] of Object.entries(o.locked)){
+  ensure(ym(m)&&Array.isArray(z.rows));config(z.c);
+  for(let r of z.rows){
+   ensure(r.id===r.p.id&&ids.has(r.id));emp(r.p);record(r.a);
+   for(let b of [r.b,r.close])for(let k of ['el','cl','sl'])ensure(typeof b[k]==='number');
+   const expected=calc({c:z.c,times:o.times},r.p,m,r.a);
+   for(let [k,v] of Object.entries(expected))if(typeof v!=='object'&&k!=='id')ensure(typeof r[k]===typeof v)
+  }
+ }
+}
+function restore(){
+ modal('Restore backup',stack(note('Restore only backups you created on a trusted device.'),'<input type="file" accept=".json" class="input file" required>'),'Restore as copy',async(_,form)=>{
+  const data=JSON.parse(await form.querySelector('[type=file]').files[0].text());ensure(data.version===1);
+  const o=data.company;validateBackup(o);o.key=key();o.c.name+=' (restored)';db.companies.push(o);db.selected=o.key;month=current;finish('Backup restored','home')
+ },{size:'narrow'})
+}
+function help(){
+ modal('Vetan • इस्तेमाल कैसे करें',`<div class="helptext">
+ <h3>1. अपनी कंपनी बनाएँ</h3><p>ऊपर Set up company चुनें। Demo में सिर्फ़ नमूना डेटा है। Company settings में PF, ESIC, न्यूनतम वेतन और leave encashment की दरें जाँचें।</p>
+ <h3>2. कर्मचारी जोड़ें</h3><p>Employees में Add employee या Import CSV चुनें। मासिक वेतन, कर्मचारी की पात्रता, UAN और IP नंबर भरें। Statutory wage में नियमों के अनुसार जाँचा हुआ मासिक वेतन डालें।</p>
+ <h3>3. छुट्टी और वेतन</h3><p>महीना चुनें। Leave & attendance में छुट्टी का क्रेडिट, ली गई छुट्टी, बिना वेतन के दिन और EL encashment भरें। Salary sheet में पेंसिल से overtime, advance, TDS और PT डालें। Bulk edit में एक साथ कई कर्मचारियों के आँकड़े भर सकते हैं। Excel से पेस्ट करने से पहले नाम और कॉलम का क्रम मिला लें। Bonus & gratuity में गणना जाँचकर राशि जोड़ें।</p>
+ <h3>4. वेतन पर्ची और रिटर्न</h3><p>PF और ESIC की जाँच करके Salary sheet में Finalize चुनें। Payslips में Print से Save as PDF चुन सकते हैं। PF return से ECR और ESIC return से Excel निकालें। पोर्टल के नवीनतम फ़ॉर्मेट से मिलाकर रिटर्न अलग से जमा करें।</p>
+ <h3>5. डेटा सुरक्षित रखें</h3><p>एक ही ब्राउज़र प्रोफ़ाइल और ऐप लिंक का इस्तेमाल करें। पुराने ऐप से डेटा लाने के लिए उसका बैकअप यहाँ रिस्टोर करें। हर महीने Backup & restore से बैकअप डाउनलोड करके सुरक्षित रखें। वेतन का डेटा बिना एन्क्रिप्शन के इस ब्राउज़र में रहता है।</p></div>`,'',null,{left:co.demo?primary('newCo','Set up company','Plus'):btn('go:backup','Backup','Download')})
+}
+const standalone=matchMedia('(display-mode: standalone)');
+let installEvent=null,installed=standalone.matches||navigator.standalone===true,offlineState='preparing',newVersion=false;
+function installButton(){
+ return btn('installApp',ic('Download',16)+'<span>Install app</span>','','btn small install-app','aria-label="Install app" title="Install app"'+(installed?' hidden':''))
+}
+function offlineLabel(){
+ if(offlineState==='ok')return navigator.onLine?'Offline ready':'Working offline';
+ if(offlineState==='failed')return 'Offline setup failed';
+ if(offlineState==='local')return 'Open the web link';
+ return 'Preparing offline…'
+}
+function offlineControl(){
+ return btn('appInfo',`<span class="dot"></span><span class="offline-label">${offlineLabel()}</span>`,'','navlink pwa-status','data-state="'+offlineState+'"')
+}
+function showInstall(){
+ const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ const setup=installed?'Open Vetan Payroll from your device’s app list.':apple?'In Safari, tap Share, choose Add to Home Screen, then tap Add.':'Use a regular Chrome or Edge window. Click the install icon in the address bar, then choose Install. You can also find Install in the browser menu. If already installed, open Vetan Payroll from your Start menu.';
+ const ready=offlineState==='ok'?'The app is saved on this device. After installation, you can open it without internet.':offlineState==='local'?'Use the published HTTPS link to install the app. Opening index.html directly cannot set up offline installation.':offlineState==='failed'?'Connect to the internet, allow storage in your browser and reload the page to retry.':'Keep this window open while the offline files are saved.';
+ modal(installed?'Vetan Payroll':'Install Vetan Payroll',stack(
+  `<div class="row">${logo}<div><h3 class="offline-label">${offlineLabel()}</h3><small>Vetan Payroll · India</small></div></div>`,
+  '<p>'+setup+'</p>',note(ready,offlineState==='failed'||offlineState==='local'),
+  newVersion?note('An update is ready. Save your work, close all Vetan tabs and windows, then reopen the app.'):'',
+  '<div class="helptext"><h3>Moving from another computer?</h3><p>Open Backup & restore in the original app. Download the company backup, transfer it privately, then restore it here. Records are stored unencrypted in this browser profile and do not sync.</p><p>दूसरे कंप्यूटर पर पुराना डेटा लाने के लिए बैकअप फ़ाइल अलग से रिस्टोर करें।</p></div>',
+  !installed?'<div id="nativeInstall" '+(installEvent?'':'hidden')+'>'+primary('installApp','Install app','Download')+'</div>':''
+ ),'',null,{size:'narrow',left:btn('go:backup','Backup & restore','DatabaseBackup')})
+}
+function refreshInstallUI(){
+ document.querySelectorAll('.install-app').forEach(b=>b.hidden=installed);
+ document.querySelectorAll('.offline-label').forEach(s=>s.textContent=offlineLabel());
+ document.querySelectorAll('.pwa-status').forEach(el=>el.dataset.state=offlineState);
+ const button=$('#nativeInstall');if(button)button.hidden=installed||!installEvent;
+}
+async function installApp(){
+ if(!installEvent||installed)return showInstall();
+ const ev=installEvent;installEvent=null;
+ if(dlg.open)dlg.close();
+ try{
+  await ev.prompt();
+  const result=await ev.userChoice;
+  if(result.outcome==='accepted'){installed=true;toast('Installation accepted. Open Vetan from your apps.')}
+  else toast('You can install Vetan later from the browser menu.')
+ }catch{showInstall()}
+ refreshInstallUI()
+}
+function checkWorker(worker){
+ if(!worker)return;
+ const channel=new MessageChannel();
+ channel.port1.onmessage=e=>{offlineState=e.data?'ok':'failed';refreshInstallUI();channel.port1.close()};
+ worker.postMessage('ready-check',[channel.port2]);
+}
+async function startOffline(){
+ if(location.protocol==='file:'){offlineState='local';refreshInstallUI();return}
+ try{
+  if(!window.isSecureContext||!('serviceWorker' in navigator))throw Error('Service worker unavailable');
+  const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  const checkUpdate=()=>{if(reg.waiting){newVersion=true;refreshInstallUI()}};
+  checkUpdate();reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',checkUpdate)});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>checkWorker(navigator.serviceWorker.controller));
+  const timeout=setTimeout(()=>{if(offlineState==='preparing'){offlineState='failed';refreshInstallUI()}},20000);
+  const ready=await navigator.serviceWorker.ready;clearTimeout(timeout);checkWorker(ready.active)
+ }catch{offlineState='failed';refreshInstallUI()}
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;refreshInstallUI()});
+window.addEventListener('appinstalled',()=>{installEvent=null;installed=true;refreshInstallUI()});
+standalone.addEventListener('change',e=>{if(e.matches){installed=true;refreshInstallUI()}});
+window.addEventListener('online',refreshInstallUI);window.addEventListener('offline',refreshInstallUI);
+
+const actions={
+ installApp,appInfo:showInstall,go,close:()=>dlg.close(),menu:()=>document.body.classList.toggle('menuopen'),orgs,newCo,help,bulk,
+ switch:id=>{db.selected=id;month=current;finish('','home')},
+ month:()=>modal('Choose payroll month',f('period','Month',month,'month','required min="2000-01" max="2099-12"'),'View month',d=>switchMonth(d.period),{size:'narrow'}),
+ prev:()=>switchMonth(monthAt(month,-1)),next:()=>switchMonth(monthAt(month,1)),period:switchMonth,
+ employee,delete:removePerson,import:importCSV,template:csvTemplate,credit,leave:id=>editMonth(id,'leave'),salary:id=>editMonth(id,'salary'),returns:id=>editMonth(id,'returns'),
+ final:finalize,slip,print:printSlips,tab:t=>{tab=t;render()},benefit,unpost,xlsx:excel,return:k=>downloadReturn(k==='pf'),
+ backup:()=>download('Vetan-'+profile.name.replace(/[\\/:*?"<>|]/g,'-')+'-'+today+'.json',JSON.stringify({version:1,company:co}),'application/json'),restore
+};
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-do]');if(!el)return;
+ const [name,id]=el.dataset.do.split(':');
+ try{actions[name](id)}catch(err){fail(err.message);console.error(err)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menuopen')});
+if(!raw&&!unavailable)try{persist()}catch{unavailable=true}
+render();
+
+startOffline();
+</script>
+</body></html>
